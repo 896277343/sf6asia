@@ -8,6 +8,7 @@ import { Analytics } from "@vercel/analytics/react";
 
 import { siteConfig } from "@/site.config";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/seo/json-ld";
 
 import type { Metadata } from "next";
 
@@ -17,7 +18,10 @@ const font = FontSans({
 });
 
 export const metadata: Metadata = {
-  title: "SF6 Relations Catalogue & Inquiry Application",
+  title: {
+    default: "SF6 Gas Handling & Hydrogen Equipment | SF6 Relations",
+    template: "%s | SF6 Relations",
+  },
   description:
     "SF6 and hydrogen gas equipment catalogue for product search, technical review, favorites, and inquiry workflows.",
   metadataBase: new URL(siteConfig.site_domain),
@@ -26,8 +30,13 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
     apple: "/favicon.ico",
   },
-  alternates: {
-    canonical: "/",
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.site_name,
+    url: siteConfig.site_domain,
+    title: "SF6 Gas Handling & Hydrogen Equipment | SF6 Relations",
+    description: siteConfig.site_description,
   },
 };
 
@@ -40,6 +49,27 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head />
       <body className={cn("min-h-screen font-sans antialiased", font.variable)}>
+        <JsonLd
+          data={[
+            {
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "@id": `${siteConfig.site_domain}/#organization`,
+              name: siteConfig.site_name,
+              url: siteConfig.site_domain,
+              logo: `${siteConfig.site_domain}/icon1.png`,
+              email: "sales@sf6relations.com",
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": `${siteConfig.site_domain}/#website`,
+              name: siteConfig.site_name,
+              url: siteConfig.site_domain,
+              publisher: { "@id": `${siteConfig.site_domain}/#organization` },
+            },
+          ]}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

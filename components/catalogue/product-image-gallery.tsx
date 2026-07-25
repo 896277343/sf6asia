@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 type ProductImageGalleryProps = {
@@ -18,12 +19,13 @@ export function ProductImageGallery({ images, productName }: ProductImageGallery
 
   return (
     <div className="min-w-0 max-w-full overflow-hidden rounded-[4px] border border-[#d8dde0] bg-[#f8fafb] p-3">
-      <div className="flex h-[220px] min-w-0 items-center justify-center rounded-[4px] bg-white p-3 shadow-inner md:h-[260px]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+      <div className="relative flex h-[220px] min-w-0 items-center justify-center rounded-[4px] bg-white p-3 shadow-inner md:h-[260px]">
+        <Image
           src={activeImage}
           alt={`${productName} product image ${activeIndex + 1}`}
-          className="h-full w-full object-contain"
+          fill
+          sizes="(max-width: 1024px) 100vw, 65vw"
+          className="object-contain p-3"
         />
       </div>
 
@@ -40,12 +42,13 @@ export function ProductImageGallery({ images, productName }: ProductImageGallery
                 : "border-[#d8dde0] hover:border-[#eb690b]",
             )}
           >
-            <span className="flex h-20 w-28 items-center justify-center bg-[#f1f3f4] p-1.5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+            <span className="relative flex h-20 w-28 items-center justify-center bg-[#f1f3f4] p-1.5">
+              <Image
                 src={image}
                 alt={`${productName} thumbnail ${index + 1}`}
-                className="h-full w-full object-contain"
+                fill
+                sizes="112px"
+                className="object-contain p-1.5"
               />
             </span>
             <span className="mt-1 block text-center text-[10px] font-black uppercase tracking-wide text-[#4d565b]">

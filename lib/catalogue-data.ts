@@ -38,7 +38,7 @@ export const productGroups = [
   "SF6 Gas System",
 ];
 
-const catalogueProductUrl = (slug: string) => `/productcatalogue/article/${slug}`;
+const catalogueProductUrl = (slug: string) => `/products/${slug}`;
 
 const h2GasSolutionProducts: Product[] = [
   {

@@ -47,26 +47,26 @@ export function Nav({ className, children, id }: NavProps) {
           </div>
           <div className="hidden items-center gap-1 lg:flex">
             <Button asChild variant="ghost" size="sm" className="rounded-sm">
-              <Link href="/productcatalogue/finder">
+              <Link href="/products">
                 <Heart className="mr-2 h-4 w-4" />
                 Favorites
               </Link>
             </Button>
             <Button asChild variant="ghost" size="sm" className="rounded-sm">
-              <Link href="/productcatalogue/finder">
+              <Link href="/products">
                 <ShoppingBag className="mr-2 h-4 w-4" />
                 Inquiry list
               </Link>
             </Button>
             <Button asChild variant="ghost" size="sm" className="rounded-sm">
-              <Link href="/productcatalogue/finder">
+              <Link href="/products">
                 <Search className="mr-2 h-4 w-4" />
                 Search
               </Link>
             </Button>
           </div>
           <Button asChild className="hidden rounded-sm bg-[#eb690b] text-white hover:bg-[#c95608] sm:flex">
-            <Link href="/productcatalogue/finder">Find product</Link>
+            <Link href="/products">Find product</Link>
           </Button>
           <MobileNav />
         </div>

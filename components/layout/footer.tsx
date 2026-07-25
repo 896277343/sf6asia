@@ -22,19 +22,19 @@ export function Footer() {
           </div>
           <div className="flex flex-col gap-2 text-sm">
             <h5 className="text-base font-black">Gas type</h5>
-            <Link className="text-[#e4e8ec] hover:text-white" href="/productcatalogue/finder?gastype=SF6">
+            <Link className="text-[#e4e8ec] hover:text-white" href="/products?gastype=SF6">
               SF6
             </Link>
-            <Link className="text-[#e4e8ec] hover:text-white" href="/productcatalogue/finder?gastype=Hydrogen">
+            <Link className="text-[#e4e8ec] hover:text-white" href="/products?gastype=Hydrogen">
               Hydrogen
             </Link>
             <Link
               className="text-[#e4e8ec] hover:text-white"
-              href="/productcatalogue/finder?gastype=Alternative%20arc%20quenching%20and%20insulating%20gases"
+              href="/products?gastype=Alternative%20arc%20quenching%20and%20insulating%20gases"
             >
               Alternative gases
             </Link>
-            <Link className="text-[#e4e8ec] hover:text-white" href="/productcatalogue/finder?gastype=Accessories">
+            <Link className="text-[#e4e8ec] hover:text-white" href="/products?gastype=Accessories">
               Accessories
             </Link>
           </div>

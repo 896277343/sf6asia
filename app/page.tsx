@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   BookOpen,
@@ -12,22 +13,22 @@ import { products } from "@/lib/catalogue-data";
 const productAreas = [
   {
     title: "SF6 gas",
-    href: "/productcatalogue/finder?gastype=SF6",
+    href: "/products?gastype=SF6",
     image: "/pic/sf6-service-carts.webp",
   },
   {
     title: "Alternative arc quenching and insulating gases",
-    href: "/productcatalogue/finder?gastype=Alternative%20arc%20quenching%20and%20insulating%20gases",
+    href: "/products?gastype=Alternative%20arc%20quenching%20and%20insulating%20gases",
     image: "/pic/rf151m-mixed-gas-recovery-separation-1.webp",
   },
   {
     title: "H2 gas",
-    href: "/productcatalogue/finder?gastype=Hydrogen",
+    href: "/products?gastype=Hydrogen",
     image: "/pic/hydrogen-sensor-instrumentation-and-equipment.webp",
   },
   {
     title: "Valves and couplings",
-    href: "/productcatalogue/finder?gastype=Accessories",
+    href: "/products?gastype=Accessories",
     image: "/pic/sf6-gas-fittings.webp",
   },
 ];
@@ -36,25 +37,25 @@ const productWorld = [
   {
     title: "Gas refilling and evacuation devices",
     body: "Vacuum pump units, filling carts, evacuation devices, and field equipment for commissioning and gas transfer work.",
-    href: "/productcatalogue/finder?productgroup=SF6%20Service%20carts",
+    href: "/products?productgroup=SF6%20Service%20carts",
     image: "/pic/mobile-sf6-vacuum-pump-unit.webp",
   },
   {
     title: "Measuring devices",
     body: "Gas analyzers, leakage detection, density supervision, hydrogen sensors, and online monitoring instruments.",
-    href: "/productcatalogue/finder?productgroup=H2%20Gas%20analyzers",
+    href: "/products?productgroup=H2%20Gas%20analyzers",
     image: "/pic/sf6-gas-analyzer.webp",
   },
   {
     title: "Service carts",
     body: "Compact, medium, modular, and high-capacity gas handling carts for recovery, refilling, purification, and maintenance.",
-    href: "/productcatalogue/finder?productgroup=SF6%20Service%20carts",
+    href: "/products?productgroup=SF6%20Service%20carts",
     image: "/pic/rf391-mega-sf6-gas-handling.webp",
   },
   {
     title: "Accessories",
     body: "Couplings, fittings, hoses, adapters, and supporting connection parts for reliable field gas operations.",
-    href: "/productcatalogue/finder?productgroup=coupling",
+    href: "/products?productgroup=coupling",
     image: "/pic/sf6-gas-fittings.webp",
   },
 ];
@@ -91,10 +92,12 @@ export default function Home() {
     <main className="bg-white">
       <section className="relative overflow-hidden bg-[#262f33]">
         <div className="absolute inset-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src="https://www.sf6relations.com/wp-content/uploads/2023/02/SF6-Gas-Maintenance-Equipment-Manufacturer-2s.jpg"
             alt="SF6 Relations gas equipment"
+            fill
+            priority
+            sizes="100vw"
             className="h-full w-full object-cover opacity-30"
           />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(38,47,51,0.92)_0%,rgba(38,47,51,0.82)_48%,rgba(38,47,51,0.58)_100%)]" />
@@ -115,7 +118,7 @@ export default function Home() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/productcatalogue/finder"
+                href="/products"
                 className="inline-flex h-14 items-center gap-3 rounded-sm bg-[#eb690b] px-6 text-sm font-black uppercase tracking-wide text-white shadow-lg transition hover:bg-[#c95608]"
               >
                 Find product

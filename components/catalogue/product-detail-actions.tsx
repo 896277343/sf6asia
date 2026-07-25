@@ -42,7 +42,7 @@ export function ProductDetailActions({ article, name, slug }: ProductDetailActio
       </button>
 
       <Link
-        href="/productcatalogue/finder"
+        href="/products"
         className="inline-flex h-[52px] min-w-0 items-center justify-center gap-2 rounded-[4px] border border-[#bfc8ce] bg-white px-3 text-center text-sm font-black uppercase leading-tight tracking-wide text-[#20282d] transition hover:bg-[#eef2f4]"
       >
         <ArrowLeft className="h-5 w-5" />

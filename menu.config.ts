@@ -1,7 +1,7 @@
 // Define the menu items
 export const mainMenu = {
   home: "/",
-  "product catalogue": "/productcatalogue/finder",
+  "product catalogue": "/products",
   manuals: "/#services",
   tools: "/#tools",
   applications: "/#applications",

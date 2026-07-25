@@ -28,25 +28,31 @@ const nextConfig: NextConfig = {
         port: "",
         pathname: "/wp-content/**",
       },
-      {
-        protocol: "https",
-        hostname: "h2gassolution.com",
-        port: "",
-        pathname: "/products/**",
-      },
     ],
   },
   async redirects() {
-    if (!wordpressUrl) {
-      return [];
-    }
-    return [
+    const redirects: NonNullable<Awaited<ReturnType<NonNullable<NextConfig["redirects"]>>>> = [
+      {
+        source: "/productcatalogue/finder",
+        destination: "/products",
+        permanent: true,
+      },
+      {
+        source: "/productcatalogue/article/:slug",
+        destination: "/products/:slug",
+        permanent: true,
+      },
+    ];
+
+    if (wordpressUrl) redirects.push(
       {
         source: "/admin",
         destination: `${wordpressUrl}/wp-admin`,
         permanent: true,
       },
-    ];
+    );
+
+    return redirects;
   },
 };
 
