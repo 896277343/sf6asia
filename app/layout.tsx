@@ -57,7 +57,7 @@ export default function RootLayout({
               "@id": `${siteConfig.site_domain}/#organization`,
               name: siteConfig.site_name,
               url: siteConfig.site_domain,
-              logo: `${siteConfig.site_domain}/icon1.png`,
+              logo: `${siteConfig.site_domain}/logo.svg`,
               email: "sales@sf6relations.com",
             },
             {
