@@ -24,10 +24,26 @@ import { SearchInput } from "@/components/posts/search-input";
 
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Blog Posts",
-  description: "Browse all our blog posts",
+type PostSearchParams = {
+  author?: string;
+  tag?: string;
+  category?: string;
+  page?: string;
+  search?: string;
 };
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<PostSearchParams> }): Promise<Metadata> {
+  const params = await searchParams;
+  const page = Math.max(1, Number.parseInt(params.page || "1", 10) || 1);
+  const isFiltered = Boolean(params.author || params.tag || params.category || params.search);
+
+  return {
+    title: page > 1 ? `SF6 Technical Articles – Page ${page}` : "SF6 Technical Articles & Industry Guides",
+    description: "Read practical guides about SF6 gas handling, recovery, purification, leak detection, monitoring, and electrical equipment maintenance.",
+    alternates: { canonical: page > 1 && !isFiltered ? `/posts?page=${page}` : "/posts" },
+    robots: isFiltered ? { index: false, follow: true } : { index: true, follow: true },
+  };
+}
 
 export const dynamic = "auto";
 export const revalidate = 3600;
@@ -35,13 +51,7 @@ export const revalidate = 3600;
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{
-    author?: string;
-    tag?: string;
-    category?: string;
-    page?: string;
-    search?: string;
-  }>;
+  searchParams: Promise<PostSearchParams>;
 }) {
   const params = await searchParams;
   const { author, tag, category, page: pageParam, search } = params;
@@ -77,7 +87,7 @@ export default async function Page({
       <Container>
         <div className="space-y-8">
           <Prose>
-            <h2>All Posts</h2>
+            <h1>SF6 Technical Articles</h1>
             <p className="text-muted-foreground">
               {total} {total === 1 ? "post" : "posts"} found
               {search && " matching your search"}

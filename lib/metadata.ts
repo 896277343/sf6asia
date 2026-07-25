@@ -6,6 +6,10 @@ interface ContentMetadataOptions {
   description: string;
   slug: string;
   basePath: "posts" | "pages";
+  type?: "article" | "website";
+  publishedTime?: string;
+  modifiedTime?: string;
+  authors?: string[];
 }
 
 export function generateContentMetadata({
@@ -13,19 +17,32 @@ export function generateContentMetadata({
   description,
   slug,
   basePath,
+  type = "article",
+  publishedTime,
+  modifiedTime,
+  authors,
 }: ContentMetadataOptions): Metadata {
   const ogUrl = new URL(`${siteConfig.site_domain}/api/og`);
   ogUrl.searchParams.append("title", title);
   ogUrl.searchParams.append("description", description);
 
+  const canonical = `/${basePath}/${slug}`;
+  const cleanDescription = description
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .slice(0, 160);
+
   return {
     title,
-    description,
+    description: cleanDescription,
+    alternates: { canonical },
     openGraph: {
       title,
-      description,
-      type: "article",
+      description: cleanDescription,
+      type,
       url: `${siteConfig.site_domain}/${basePath}/${slug}`,
+      ...(type === "article" ? { publishedTime, modifiedTime, authors } : {}),
       images: [
         {
           url: ogUrl.toString(),
@@ -38,7 +55,7 @@ export function generateContentMetadata({
     twitter: {
       card: "summary_large_image",
       title,
-      description,
+      description: cleanDescription,
       images: [ogUrl.toString()],
     },
   };

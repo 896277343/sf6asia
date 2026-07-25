@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, ChevronRight } from "lucide-react";
 import { ProductDetailActions } from "@/components/catalogue/product-detail-actions";
 import { ProductImageGallery } from "@/components/catalogue/product-image-gallery";
 import { getProduct, products } from "@/lib/catalogue-data";
 import { getFeaturedSpecEntries, getKeySpecEntries } from "@/lib/catalogue-specs";
+import { JsonLd } from "@/components/seo/json-ld";
+import { siteConfig } from "@/site.config";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -300,8 +303,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${product.name} | Product E-Catalogue | SF6 Relations`,
+    title: `${product.name} | Product E-Catalogue`,
     description: `${product.summary} View product overview, advantages, technical specifications, and inquiry information for ${product.article}.`,
+    alternates: { canonical: `/products/${product.slug}` },
+    openGraph: {
+      type: "website",
+      url: `${siteConfig.site_domain}/products/${product.slug}`,
+      title: product.name,
+      description: product.summary,
+      images: [{ url: product.image, alt: product.name }],
+    },
   };
 }
 
@@ -321,9 +332,37 @@ export default async function ProductPage({ params }: PageProps) {
   const selectionGuide = manualCopy?.selectionGuide;
   const productImages = product.images?.length ? product.images : [product.image];
   const rangeBadge = getRangeBadge(product.range);
+  const productUrl = `${siteConfig.site_domain}/products/${product.slug}`;
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${productUrl}#product`,
+    name: product.name,
+    description: product.summary,
+    sku: product.article,
+    url: productUrl,
+    image: productImages.map((image) => new URL(image, siteConfig.site_domain).toString()),
+    brand: { "@type": "Brand", name: "Relations" },
+    category: product.group,
+    additionalProperty: allSpecs.map(([name, value]) => ({
+      "@type": "PropertyValue",
+      name,
+      value,
+    })),
+  };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.site_domain },
+      { "@type": "ListItem", position: 2, name: "Products", item: `${siteConfig.site_domain}/products` },
+      { "@type": "ListItem", position: 3, name: product.name, item: productUrl },
+    ],
+  };
 
   return (
     <main className="bg-white">
+      <JsonLd data={[productSchema, breadcrumbSchema]} />
       <section className="border-b border-[#d8dde0] bg-[#f1f3f4]">
         <div className="mx-auto max-w-[1580px] px-4 py-5 sm:px-6 lg:px-10">
           <nav className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#4d565b]">
@@ -331,7 +370,7 @@ export default async function ProductPage({ params }: PageProps) {
               Home
             </Link>
             <ChevronRight className="h-4 w-4 text-[#9aa5ab]" />
-            <Link href="/productcatalogue/finder" className="hover:text-[#eb690b]">
+            <Link href="/products" className="hover:text-[#eb690b]">
               Product catalogue
             </Link>
             <ChevronRight className="h-4 w-4 text-[#9aa5ab]" />
@@ -345,7 +384,7 @@ export default async function ProductPage({ params }: PageProps) {
       <section className="bg-white py-8 lg:py-12">
         <div className="mx-auto max-w-[1580px] px-4 sm:px-6 lg:px-10">
           <Link
-            href="/productcatalogue/finder"
+            href="/products"
             className="mb-5 inline-flex items-center gap-2 text-sm font-black uppercase tracking-wide text-[#4d565b] hover:text-[#eb690b]"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -355,8 +394,14 @@ export default async function ProductPage({ params }: PageProps) {
           <div className="grid min-w-0 overflow-hidden rounded-[6px] border border-[#d8dde0] bg-[#f1f3f4] shadow-[0_12px_36px_rgba(32,40,45,0.08)] lg:grid-cols-[minmax(420px,0.92fr)_minmax(0,1.08fr)]">
             <div className="min-w-0 border-b border-[#d8dde0] bg-[#eef2f4] p-4 lg:border-b-0 lg:border-r lg:p-6">
               <div className="relative flex min-h-[360px] items-center justify-center rounded-[4px] bg-white p-4 shadow-inner md:min-h-[520px] lg:min-h-[620px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={product.image} alt={product.name} className="h-full max-h-[560px] w-full object-contain" />
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 46vw"
+                  className="object-contain p-4"
+                />
                 <div className="absolute left-4 top-4 flex flex-wrap gap-2">
                   <span
                     className={`rounded-[3px] px-3 py-1.5 text-xs font-black uppercase text-white ${rangeBadge.className}`}
@@ -423,7 +468,6 @@ export default async function ProductPage({ params }: PageProps) {
                   article={product.article}
                   name={product.name}
                   slug={product.slug}
-                  sourceUrl={product.sourceUrl}
                 />
               </div>
 

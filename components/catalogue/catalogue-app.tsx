@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import {
   ArrowRight,
@@ -341,7 +342,7 @@ function ProductCard({
   onInquiry: () => void;
 }) {
   const specs = getKeySpecEntries(product, 5);
-  const productHref = `/productcatalogue/article/${product.slug}`;
+  const productHref = `/products/${product.slug}`;
   const rangeBadge = getRangeBadge(product.range);
   const openProduct = () => {
     window.location.assign(productHref);
@@ -364,7 +365,13 @@ function ProductCard({
         <div className="relative border-b border-[#d8dde0] bg-[#eef2f4] p-2.5">
           <div className="flex h-[29svh] min-h-[176px] max-h-[238px] items-center justify-center rounded-[4px] bg-white p-2 shadow-inner md:h-48 md:max-h-none xl:h-44 2xl:h-[168px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={product.image} alt={product.name} className="h-full w-full object-contain" />
+            <Image
+              src={product.image}
+              alt={product.name}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+              className="object-contain p-3"
+            />
           </div>
           <div className="absolute left-4 top-4 flex max-w-[calc(100%-2rem)] flex-wrap gap-1.5">
             <span

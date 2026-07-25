@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Find SF6 and Hydrogen Products | SF6 Relations",
   description:
     "Search and filter SF6 gas handling, hydrogen sensors, hydrogen analyzers, monitoring, regeneration, fittings, and gas safety products.",
+  alternates: { canonical: "/products" },
 };
 
 export default function FinderPage() {

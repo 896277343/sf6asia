@@ -37,6 +37,7 @@ export async function generateMetadata({
     description,
     slug: page.slug,
     basePath: "pages",
+    type: "website",
   });
 }
 
@@ -56,7 +57,7 @@ export default async function Page({
     <Section>
       <Container>
         <Prose>
-          <h2>{page.title.rendered}</h2>
+          <h1>{page.title.rendered}</h1>
           <div dangerouslySetInnerHTML={{ __html: page.content.rendered }} />
         </Prose>
       </Container>

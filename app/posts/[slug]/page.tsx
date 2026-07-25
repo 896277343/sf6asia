@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { siteConfig } from "@/site.config";
 
 export async function generateStaticParams() {
   return await getAllPostSlugs();
@@ -30,6 +32,9 @@ export async function generateMetadata({
     description: stripHtml(post.excerpt.rendered),
     slug: post.slug,
     basePath: "posts",
+    publishedTime: post.date,
+    modifiedTime: post.modified,
+    authors: post._embedded?.author?.map((item) => item.name),
   });
 }
 
@@ -53,9 +58,30 @@ export default async function Page({
     day: "numeric",
     year: "numeric",
   });
+  const modifiedDate = new Date(post.modified).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+  const articleUrl = `${siteConfig.site_domain}/posts/${post.slug}`;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${articleUrl}#article`,
+    headline: stripHtml(post.title.rendered),
+    description: stripHtml(post.excerpt.rendered).slice(0, 160),
+    url: articleUrl,
+    datePublished: post.date,
+    dateModified: post.modified,
+    mainEntityOfPage: articleUrl,
+    image: featuredMedia?.source_url,
+    author: { "@type": "Person", name: author?.name || siteConfig.site_name },
+    publisher: { "@id": `${siteConfig.site_domain}/#organization` },
+  };
 
   return (
     <Section>
+      <JsonLd data={articleSchema} />
       <Container>
         <Prose>
           <h1>
@@ -65,7 +91,7 @@ export default async function Page({
           </h1>
           <div className="flex justify-between items-center gap-4 text-sm mb-4">
             <h5>
-              Published {date}
+              Published {date}{post.modified !== post.date ? ` · Updated ${modifiedDate}` : ""}
               {author?.name && (
                 <>
                   {" "}by{" "}

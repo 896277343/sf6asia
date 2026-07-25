@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://sf6.asia/sitemap.xml
