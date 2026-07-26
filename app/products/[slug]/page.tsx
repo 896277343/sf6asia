@@ -10,7 +10,7 @@ import { getFeaturedSpecEntries, getKeySpecEntries } from "@/lib/catalogue-specs
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/site.config";
 import { getTopicsForProduct } from "@/lib/product-topics";
-import { buildInquiryUrl } from "@/lib/inquiry-url";
+import { InquiryDialog } from "@/components/inquiry/inquiry-dialog";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -340,10 +340,6 @@ export default async function ProductPage({ params }: PageProps) {
     .slice(0, 4);
   const relatedTopics = getTopicsForProduct(product);
   const productModel = product.specs.Model;
-  const productInquiryUrl = buildInquiryUrl({
-    product: { article: product.article, name: product.name, slug: product.slug },
-    sourcePath: `/products/${product.slug}`,
-  });
   const productFaqs: Array<[string, string]> = [
     [`What is ${product.name} used for?`, `${product.name} is intended for ${product.application.toLowerCase()}. ${product.summary}`],
     [`Which product group does ${product.article} belong to?`, `${product.article} is listed in the ${product.group} product group within the ${product.range} range.`],
@@ -645,14 +641,12 @@ export default async function ProductPage({ params }: PageProps) {
                   </li>
                 ))}
               </ul>
-              <a
-                href={productInquiryUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-[4px] bg-[#eb690b] px-5 text-sm font-black uppercase tracking-wide text-white hover:bg-[#c95608]"
-              >
-                Contact sales
-              </a>
+              <InquiryDialog
+                products={[{ article: product.article, name: product.name, slug: product.slug }]}
+                sourcePath={`/products/${product.slug}`}
+                buttonLabel="Contact sales"
+                buttonClassName="mt-6 h-12 w-full bg-[#eb690b] hover:bg-[#c95608]"
+              />
             </aside>
           </div>
         </div>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail, MapPin } from "lucide-react";
 import { siteConfig } from "@/site.config";
-import { buildInquiryUrl } from "@/lib/inquiry-url";
+import { InquiryDialog } from "@/components/inquiry/inquiry-dialog";
 
 export const metadata: Metadata = {
   title: "Contact SF6 Relations",
@@ -48,7 +48,7 @@ export default function ContactPage() {
           <p className="mt-7 text-sm leading-7 text-[#495156]">Product specifications, standards, documentation, and delivery terms are confirmed for the selected model and destination during the inquiry process.</p>
         </section>
         <div className="mt-10 flex flex-wrap gap-3">
-          <a className="bg-[#eb690b] px-5 py-3 font-bold text-white" href={buildInquiryUrl({ subject: "Technical product inquiry", sourcePath: "/contact" })} target="_blank" rel="noopener noreferrer">Send inquiry</a>
+          <InquiryDialog products={[{ name: "Technical product inquiry" }]} sourcePath="/contact" buttonClassName="h-12 rounded-none bg-[#eb690b] px-5 normal-case tracking-normal hover:bg-[#c95608]" />
           <Link className="border border-[#262f33] px-5 py-3 font-bold text-[#262f33]" href="/products">Browse products</Link>
         </div>
       </div>

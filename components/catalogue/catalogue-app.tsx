@@ -20,7 +20,7 @@ import {
 } from "@/lib/catalogue-data";
 import { getKeySpecEntries } from "@/lib/catalogue-specs";
 import { cn } from "@/lib/utils";
-import { buildInquiryUrl } from "@/lib/inquiry-url";
+import { InquiryDialog } from "@/components/inquiry/inquiry-dialog";
 
 type CatalogueAppProps = {
   compact?: boolean;
@@ -316,22 +316,13 @@ function Counter({ label, value, strong = false }: { label: string; value: numbe
 }
 
 function InquiryButton({ inquiryProducts }: { inquiryProducts: Product[] }) {
-  const inquiryUrl = buildInquiryUrl({
-    products: inquiryProducts,
-    subject: "SF6 and hydrogen equipment inquiry list",
-    sourcePath: "/products",
-  });
-
   return (
-    <a
-      href={inquiryUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex h-12 items-center justify-center gap-2 bg-[#20282d] px-5 text-sm font-black uppercase text-white transition hover:bg-[#4d565b]"
-    >
-      <ShoppingBag className="h-4 w-4" />
-      Inquiry list ({inquiryProducts.length})
-    </a>
+    <InquiryDialog
+      products={inquiryProducts.length ? inquiryProducts : [{ name: "General product inquiry" }]}
+      sourcePath="/products"
+      buttonLabel={`Inquiry list (${inquiryProducts.length})`}
+      buttonClassName="h-12 rounded-none px-5"
+    />
   );
 }
 

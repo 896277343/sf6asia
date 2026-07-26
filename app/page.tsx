@@ -9,7 +9,6 @@ import {
   Wrench,
 } from "lucide-react";
 import { products } from "@/lib/catalogue-data";
-import { buildInquiryUrl } from "@/lib/inquiry-url";
 
 const productAreas = [
   {
@@ -65,25 +64,25 @@ const services = [
   {
     title: "Documentation",
     body: "Product brochures, manuals, and technical information for daily engineering use.",
-    href: buildInquiryUrl({ subject: "Documentation request", sourcePath: "/#services" }),
+    href: "/contact",
     icon: FileText,
   },
   {
     title: "Service and Maintenance",
     body: "Support for equipment maintenance planning, servicing requests, and operating questions.",
-    href: buildInquiryUrl({ subject: "Service and maintenance request", sourcePath: "/#services" }),
+    href: "/contact",
     icon: Wrench,
   },
   {
     title: "Application Support",
     body: "Discuss switchgear, utility, GIS manufacturing, or hydrogen generator use cases with our team.",
-    href: buildInquiryUrl({ subject: "Application support request", sourcePath: "/#services" }),
+    href: "/contact",
     icon: Headphones,
   },
   {
     title: "Direct Contact",
     body: "Reach sales and engineering support directly for product matching, quotations, and lead time checks.",
-    href: buildInquiryUrl({ subject: "Direct product contact", sourcePath: "/#services" }),
+    href: "/contact",
     icon: LifeBuoy,
   },
 ];
@@ -292,15 +291,13 @@ export default function Home() {
           </div>
 
           <div className="mt-10 flex justify-center">
-            <a
-              href={buildInquiryUrl({ subject: "Catalogue support", sourcePath: "/#services" })}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/contact"
               className="inline-flex h-14 items-center gap-3 rounded-sm bg-[#262f33] px-6 text-sm font-black uppercase tracking-wide text-white transition hover:bg-[#495156]"
             >
               Contact SF6 Relations
               <BookOpen className="h-5 w-5 text-[#eb690b]" />
-            </a>
+            </Link>
           </div>
         </div>
       </section>

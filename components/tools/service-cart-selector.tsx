@@ -1,157 +1,198 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Gauge, RotateCcw, Send } from "lucide-react";
+import { ArrowUpRight, Check, Plus, X } from "lucide-react";
+import { InquiryDialog } from "@/components/inquiry/inquiry-dialog";
 import { products, type Product } from "@/lib/catalogue-data";
 import { getKeySpecEntries } from "@/lib/catalogue-specs";
-import { buildInquiryUrl } from "@/lib/inquiry-url";
+import { cn } from "@/lib/utils";
 
-type WorkType = "complete" | "recovery" | "filling" | "regeneration" | "mixed-gas";
+const SERVICE_CART_SLUGS = [
+  "rfa-modular-sf6-gas-cart",
+  "rf051-compact-sf6-gas-recovery",
+  "rf151-mid-sf6-gas-handling",
+  "rf391-mega-sf6-gas-handling",
+];
 
-const selectionProfiles = {
-  complete: {
-    label: "Complete gas handling",
-    slugs: ["rfa-modular-sf6-gas-cart", "rf051-compact-sf6-gas-recovery", "rf151-mid-sf6-gas-handling", "rf391-mega-sf6-gas-handling"],
-  },
-  recovery: {
-    label: "Recovery and evacuation",
-    slugs: ["rfa-modular-sf6-gas-cart", "rf051-compact-sf6-gas-recovery", "rf151-mid-sf6-gas-handling", "rf391-mega-sf6-gas-handling"],
-  },
-  filling: {
-    label: "Evacuation and refilling",
-    slugs: ["sf6-gas-filling-cart", "rfa-modular-sf6-gas-cart", "rf151-mid-sf6-gas-handling"],
-  },
-  regeneration: {
-    label: "Recovery and regeneration",
-    slugs: ["sf6-regeneration", "rf151-mid-sf6-gas-handling", "rf391-mega-sf6-gas-handling"],
-  },
-  "mixed-gas": {
-    label: "SF6/N2 mixed-gas separation",
-    slugs: ["rf151m-mixed-gas-recovery-separation"],
-  },
-} satisfies Record<WorkType, { label: string; slugs: string[] }>;
+const quantityOptions = [
+  { label: "< 40 kg", value: 30 },
+  { label: "100 kg", value: 100 },
+  { label: "300 kg", value: 300 },
+  { label: "600 kg", value: 600 },
+  { label: "> 600 kg", value: 800 },
+];
 
 export function ServiceCartSelector() {
-  const [quantity, setQuantity] = useState(30);
-  const [workType, setWorkType] = useState<WorkType>("complete");
-  const [sitePriority, setSitePriority] = useState("balanced");
+  const [quantity, setQuantity] = useState(100);
+  const [recoveryVacuum, setRecoveryVacuum] = useState("1");
+  const [vacuumUnit, setVacuumUnit] = useState("mbar");
+  const [compartmentPressure, setCompartmentPressure] = useState("6");
+  const [pressureUnit, setPressureUnit] = useState("bar");
+  const [selected, setSelected] = useState<string[]>([]);
 
-  const recommendations = useMemo(() => {
-    const profileProducts = selectionProfiles[workType].slugs
+  const candidates = useMemo(() => {
+    return SERVICE_CART_SLUGS
       .map((slug) => products.find((product) => product.slug === slug))
-      .filter((product): product is Product => Boolean(product));
+      .filter((product): product is Product => Boolean(product))
+      .sort((a, b) => scoreProduct(b, quantity) - scoreProduct(a, quantity));
+  }, [quantity]);
 
-    return profileProducts
-      .map((product) => ({ product, score: scoreProduct(product, quantity, sitePriority), reason: getReason(product, quantity, workType) }))
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 3);
-  }, [quantity, sitePriority, workType]);
+  const selectedProducts = selected
+    .map((slug) => candidates.find((product) => product.slug === slug))
+    .filter((product): product is Product => Boolean(product));
 
-  const reset = () => {
-    setQuantity(30);
-    setWorkType("complete");
-    setSitePriority("balanced");
-  };
+  function toggleProduct(slug: string) {
+    setSelected((current) => {
+      if (current.includes(slug)) return current.filter((item) => item !== slug);
+      if (current.length >= 3) return current;
+      return [...current, slug];
+    });
+  }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[390px_minmax(0,1fr)]">
-      <section className="h-fit border border-[#d2d3d5] bg-[#f1f3f4] p-6 lg:sticky lg:top-24">
-        <p className="text-xs font-black uppercase tracking-[0.18em] text-[#eb690b]">Step 1 · Enter requirements</p>
-        <h2 className="mt-3 text-2xl font-black text-[#262f33]">Project conditions</h2>
+    <div className="pb-20">
+      <header className="py-12 text-center lg:py-16">
+        <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#20282d]">Find your perfect service cart in three steps</p>
+        <div className="mx-auto mt-10 grid max-w-6xl grid-cols-3 gap-3">
+          <Step number="1" label="Enter parameters" active />
+          <Step number="2" label="Compare up to 3 products" active={selected.length > 0} />
+          <Step number="3" label="Choose product" active={selected.length > 0} />
+        </div>
+      </header>
 
-        <label className="mt-7 block">
-          <span className="text-sm font-black text-[#262f33]">SF6 gas quantity</span>
-          <span className="mt-2 flex items-center border border-[#bfc8ce] bg-white focus-within:border-[#eb690b]">
-            <input type="number" min="1" max="2000" step="1" value={quantity} onChange={(event) => setQuantity(clampQuantity(event.target.value))} className="h-14 min-w-0 flex-1 bg-transparent px-4 text-xl font-black text-[#262f33] outline-none" />
-            <span className="border-l border-[#d2d3d5] px-4 font-black text-[#495156]">kg</span>
-          </span>
-          <input aria-label="SF6 gas quantity slider" type="range" min="1" max="500" step="1" value={Math.min(quantity, 500)} onChange={(event) => setQuantity(Number(event.target.value))} className="mt-4 w-full accent-[#eb690b]" />
-          <span className="mt-1 flex justify-between text-xs text-[#697278]"><span>1 kg</span><span>500+ kg</span></span>
-        </label>
+      <section className="rounded-[7px] border border-[#edf0f2] bg-white p-5 shadow-[0_5px_22px_rgba(32,40,45,0.08)] sm:p-8 lg:p-12">
+        <h1 className="text-3xl font-normal tracking-tight text-black">Parameters &amp; Product Selection</h1>
+        <div className="mt-8 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(480px,1.15fr)]">
+          <div>
+            <h2 className="text-2xl font-semibold text-black">Parameters</h2>
+            <ParameterLabel>Amount of gas</ParameterLabel>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {quantityOptions.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => setQuantity(option.value)}
+                  className={cn(
+                    "h-12 rounded-[7px] border px-4 text-sm font-semibold shadow-sm transition",
+                    quantity === option.value
+                      ? "border-[#515a5f] bg-[#515a5f] text-white"
+                      : "border-[#cfd5d9] bg-white text-[#20282d] hover:border-[#515a5f]",
+                  )}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
 
-        <label className="mt-6 block">
-          <span className="text-sm font-black text-[#262f33]">Primary work</span>
-          <select value={workType} onChange={(event) => setWorkType(event.target.value as WorkType)} className="mt-2 h-14 w-full border border-[#bfc8ce] bg-white px-4 font-bold text-[#262f33] outline-none focus:border-[#eb690b]">
-            {Object.entries(selectionProfiles).map(([value, profile]) => <option key={value} value={value}>{profile.label}</option>)}
-          </select>
-        </label>
+            <ParameterLabel>Final recovery vacuum</ParameterLabel>
+            <NumberWithUnit value={recoveryVacuum} onValue={setRecoveryVacuum} unit={vacuumUnit} onUnit={setVacuumUnit} units={["mbar", "Pa"]} />
+            <p className="mt-2 text-xs text-[#8a949a]">Allowed range: ≥ 1 mbar (100 Pa)</p>
 
-        <label className="mt-6 block">
-          <span className="text-sm font-black text-[#262f33]">Site priority</span>
-          <select value={sitePriority} onChange={(event) => setSitePriority(event.target.value)} className="mt-2 h-14 w-full border border-[#bfc8ce] bg-white px-4 font-bold text-[#262f33] outline-none focus:border-[#eb690b]">
-            <option value="balanced">Balanced configuration</option>
-            <option value="compact">Compact transport and site access</option>
-            <option value="capacity">High capacity and processing speed</option>
-          </select>
-        </label>
+            <ParameterLabel>Gas compartment pressure</ParameterLabel>
+            <NumberWithUnit value={compartmentPressure} onValue={setCompartmentPressure} unit={pressureUnit} onUnit={setPressureUnit} units={["bar", "MPa"]} />
+            <p className="mt-2 text-xs text-[#8a949a]">Enter the operating pressure of the gas compartment.</p>
+          </div>
 
-        <button type="button" onClick={reset} className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 border border-[#262f33] bg-white text-sm font-black uppercase text-[#262f33] hover:bg-[#e7eaec]"><RotateCcw className="h-4 w-4" />Reset</button>
+          <div>
+            <h2 className="text-2xl font-semibold text-black">Select Products</h2>
+            <p className="mt-4 text-sm text-[#20282d]">Select up to 3 products for comparison</p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {candidates.slice(0, 3).map((product) => {
+                const active = selected.includes(product.slug);
+                return (
+                  <article key={product.slug} className={cn("flex min-h-[214px] flex-col items-center rounded-[7px] border px-4 py-6 text-center", active ? "border-[#515a5f] bg-[#f7f8f8]" : "border-[#e2e6e8]")}>
+                    <strong className="text-base text-black">{product.article}</strong>
+                    <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-5 text-[#5f686d]">{product.name}</p>
+                    <button type="button" onClick={() => toggleProduct(product.slug)} className={cn("mt-5 inline-flex h-12 items-center justify-center gap-2 rounded-[3px] px-5 font-semibold tracking-wide text-white", active ? "bg-[#eb690b]" : "bg-[#515a5f] hover:bg-[#20282d]")}>
+                      {active ? <Check className="h-5 w-5" /> : <Plus className="h-5 w-5 rounded-full border border-white p-0.5" />}
+                      {active ? "Selected" : "Select"}
+                    </button>
+                    <Link href={`/products/${product.slug}`} className="mt-4 inline-flex items-center gap-2 text-sm text-black hover:text-[#eb690b]">
+                      <ArrowUpRight className="h-4 w-4" /> More Details
+                    </Link>
+                  </article>
+                );
+              })}
+            </div>
+            {candidates[3] ? (
+              <button type="button" onClick={() => toggleProduct(candidates[3].slug)} className={cn("mt-4 flex w-full items-center justify-between rounded-[6px] border p-4 text-left", selected.includes(candidates[3].slug) ? "border-[#515a5f] bg-[#f7f8f8]" : "border-[#e2e6e8]")}>
+                <span><strong className="block text-sm text-black">{candidates[3].article}</strong><span className="mt-1 block text-xs text-[#5f686d]">{candidates[3].name}</span></span>
+                <span className="inline-flex items-center gap-2 text-sm font-semibold">{selected.includes(candidates[3].slug) ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}{selected.includes(candidates[3].slug) ? "Remove" : "Select"}</span>
+              </button>
+            ) : null}
+            {selected.length >= 3 ? <p className="mt-3 text-xs font-semibold text-[#eb690b]">Maximum of three products selected.</p> : null}
+          </div>
+        </div>
       </section>
 
-      <section>
-        <p className="text-xs font-black uppercase tracking-[0.18em] text-[#eb690b]">Step 2 · Compare up to 3 products</p>
-        <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div><h2 className="text-3xl font-black text-[#262f33]">Recommended equipment</h2><p className="mt-2 text-sm leading-6 text-[#495156]">Initial match for {quantity} kg · {selectionProfiles[workType].label}</p></div>
-          <span className="w-fit bg-[#262f33] px-4 py-2 text-sm font-black text-white">{recommendations.length} matches</span>
+      <section className="mt-10 rounded-[7px] border border-[#e2e6e8] bg-white p-5 sm:p-8 lg:p-10">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div><p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#8a949a]">Step 2</p><h2 className="mt-2 text-3xl font-normal text-black">Product comparison</h2></div>
+          <p className="text-sm text-[#5f686d]">{selectedProducts.length} of 3 selected</p>
         </div>
-
-        <div className="mt-7 grid gap-5 xl:grid-cols-3">
-          {recommendations.map(({ product, reason }, index) => (
-            <article key={product.slug} className="flex min-w-0 flex-col border border-[#d2d3d5] bg-white shadow-[0_8px_24px_rgba(38,47,51,0.07)]">
-              <div className="relative aspect-[1.2/1] border-b border-[#d2d3d5] bg-[#f7f8f8]">
-                <Image src={product.image} alt={product.name} fill sizes="(max-width: 1280px) 100vw, 33vw" className="object-contain p-5" />
-                <span className="absolute left-4 top-4 bg-[#eb690b] px-3 py-2 text-xs font-black uppercase text-white">Match {index + 1}</span>
-              </div>
-              <div className="flex flex-1 flex-col p-5">
-                <p className="text-xs font-black uppercase tracking-wide text-[#eb690b]">{product.article}</p>
-                <h3 className="mt-2 text-xl font-black leading-7 text-[#262f33]">{product.name}</h3>
-                <p className="mt-4 border-l-4 border-[#a2c037] bg-[#f1f3f4] p-3 text-sm leading-6 text-[#495156]">{reason}</p>
-                <dl className="mt-5 grid gap-2">{getKeySpecEntries(product, 7).map(([key, value]) => <div key={key} className="grid grid-cols-[0.8fr_1.2fr] gap-3 border-b border-[#e5e9eb] py-2 text-xs"><dt className="font-black uppercase text-[#697278]">{key}</dt><dd className="break-words font-bold leading-5 text-[#262f33]">{value}</dd></div>)}</dl>
-                <ul className="mt-5 grid gap-2">{product.highlights.slice(0, 3).map((highlight) => <li key={highlight} className="flex gap-2 text-xs leading-5 text-[#495156]"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#7f9f18]" />{highlight}</li>)}</ul>
-                <div className="mt-auto grid gap-2 pt-6">
-                  <Link href={`/products/${product.slug}`} className="inline-flex h-11 items-center justify-center gap-2 border border-[#262f33] font-black text-[#262f33] hover:bg-[#f1f3f4]">Product details <ArrowRight className="h-4 w-4" /></Link>
-                  <a href={buildInquiryUrl({ product, subject: `Service cart selection for ${quantity} kg SF6`, sourcePath: "/tools/service-cart-selector" })} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 bg-[#eb690b] font-black text-white hover:bg-[#c95608]"><Send className="h-4 w-4" />Send inquiry</a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-8 flex gap-3 border-l-4 border-[#eb690b] bg-[#fff7f1] p-5 text-sm leading-7 text-[#495156]"><Gauge className="mt-1 h-5 w-5 shrink-0 text-[#eb690b]" /><p><strong className="text-[#262f33]">Selection notice:</strong> This tool provides an initial catalogue match, not a guaranteed performance calculation. Final selection must confirm compartment volume, operating pressure, recovery endpoint, contamination, power supply, storage method, hoses, site access, standards, and required processing time.</p></div>
+        {selectedProducts.length ? (
+          <div className="mt-7 overflow-x-auto">
+            <div className={cn("grid min-w-[760px] border-l border-t border-[#e2e6e8]", selectedProducts.length === 1 ? "grid-cols-1" : selectedProducts.length === 2 ? "grid-cols-2" : "grid-cols-3")}>
+              {selectedProducts.map((product) => (
+                <article key={product.slug} className="border-b border-r border-[#e2e6e8] p-5">
+                  <p className="text-sm font-black text-[#eb690b]">{product.article}</p>
+                  <h3 className="mt-1 min-h-14 text-xl font-semibold text-black">{product.name}</h3>
+                  <dl className="mt-5">
+                    {getKeySpecEntries(product, 7).map(([key, value]) => (
+                      <div key={key} className="border-t border-[#edf0f2] py-3"><dt className="text-[11px] font-semibold uppercase tracking-wide text-[#8a949a]">{key}</dt><dd className="mt-1 text-sm font-semibold leading-5 text-[#20282d]">{value}</dd></div>
+                    ))}
+                  </dl>
+                </article>
+              ))}
+            </div>
+          </div>
+        ) : <p className="mt-8 rounded-[5px] bg-[#f4f6f7] p-8 text-center text-sm text-[#5f686d]">Select one to three products above to build the comparison.</p>}
       </section>
+
+      {selectedProducts.length ? (
+        <section className="mt-10 rounded-[7px] bg-[#f1f3f4] p-6 sm:p-8 lg:p-10">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#8a949a]">Step 3</p>
+          <h2 className="mt-2 text-3xl font-normal text-black">Choose product</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-[#5f686d]">Send the selected product and current selection parameters directly to our inquiry system.</p>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {selectedProducts.map((product) => (
+              <div key={product.slug} className="rounded-[6px] border border-[#dde2e5] bg-white p-5">
+                <strong className="block text-[#20282d]">{product.article} · {product.name}</strong>
+                <InquiryDialog
+                  products={[product]}
+                  sourcePath={`/tools/service-cart-selector?gas=${quantity}&vacuum=${encodeURIComponent(`${recoveryVacuum}-${vacuumUnit}`)}&pressure=${encodeURIComponent(`${compartmentPressure}-${pressureUnit}`)}`}
+                  buttonLabel="Choose & inquire"
+                  buttonClassName="mt-5 w-full"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <p className="mt-7 text-xs leading-6 text-[#7b858b]">The selector provides an initial comparison based on gas quantity and catalogue data. Final configuration must be confirmed against gas condition, recovery endpoint, site power, storage, hoses, processing time, and applicable standards.</p>
     </div>
   );
 }
 
-function clampQuantity(value: string) {
-  const parsed = Number(value);
-  if (!Number.isFinite(parsed)) return 1;
-  return Math.max(1, Math.min(2000, parsed));
+function Step({ number, label, active = false }: { number: string; label: string; active?: boolean }) {
+  return <div><div className={cn("font-serif text-5xl", active ? "text-[#7f8a90]" : "text-[#d2d9dd]")}>{number}</div><div className="mt-2 text-sm sm:text-base text-black">{label}</div></div>;
 }
 
-function scoreProduct(product: Product, quantity: number, priority: string) {
-  let score = 50;
-  if (product.slug === "rfa-modular-sf6-gas-cart") score += quantity <= 50 ? 45 : quantity <= 100 ? 10 : -20;
-  if (product.slug === "rf051-compact-sf6-gas-recovery") score += quantity <= 50 ? 40 : quantity <= 100 ? 15 : -15;
-  if (product.slug === "rf151-mid-sf6-gas-handling") score += quantity > 30 && quantity <= 180 ? 42 : quantity <= 300 ? 22 : 5;
-  if (product.slug === "rf391-mega-sf6-gas-handling") score += quantity >= 50 && quantity <= 400 ? 48 : quantity > 400 ? 35 : 8;
-  if (product.slug === "sf6-gas-filling-cart") score += quantity <= 100 ? 35 : 10;
-  if (product.slug === "sf6-regeneration") score += 45;
-  if (product.slug === "rf151m-mixed-gas-recovery-separation") score += 50;
-  if (priority === "compact" && ["rfa-modular-sf6-gas-cart", "rf051-compact-sf6-gas-recovery"].includes(product.slug)) score += 20;
-  if (priority === "capacity" && ["rf151-mid-sf6-gas-handling", "rf391-mega-sf6-gas-handling", "sf6-regeneration"].includes(product.slug)) score += 20;
-  return score;
+function ParameterLabel({ children }: { children: ReactNode }) {
+  return <h3 className="mt-10 text-sm font-semibold text-black">{children}</h3>;
 }
 
-function getReason(product: Product, quantity: number, workType: WorkType) {
-  if (product.slug === "rfa-modular-sf6-gas-cart") return `Modular option for small compartments; the catalogue positions the RFA series for 0–50 kg gas quantities and transport-sensitive field work.`;
-  if (product.slug === "rf051-compact-sf6-gas-recovery") return "Compact recovery platform with configurable control, vacuum pump, and storage-tank options for field maintenance.";
-  if (product.slug === "rf151-mid-sf6-gas-handling") return `Medium-capacity platform for broader recovery, evacuation, refilling, and cylinder-handling workflows around a ${quantity} kg project.`;
-  if (product.slug === "rf391-mega-sf6-gas-handling") return quantity > 400 ? "Largest catalogue platform. More than 400 kg requires engineering review, batch planning, or a customized system." : "High-capacity platform explicitly positioned for 50–400 kg SF6 handling and large GIS maintenance.";
-  if (product.slug === "sf6-regeneration") return "Dedicated recovery and regeneration route when gas purification and verified reuse are primary requirements.";
-  if (product.slug === "rf151m-mixed-gas-recovery-separation") return "Dedicated equipment for SF6/N2 mixed-gas recovery, membrane separation, and SF6 reuse.";
-  if (workType === "filling") return "Focused evacuation and controlled refilling option when full recovery capacity is not the primary requirement.";
-  return product.summary;
+function NumberWithUnit({ value, onValue, unit, onUnit, units }: { value: string; onValue: (value: string) => void; unit: string; onUnit: (value: string) => void; units: string[] }) {
+  return <div className="mt-3 grid grid-cols-[minmax(0,1fr)_176px] gap-3"><input type="number" min="0" step="any" value={value} onChange={(event) => onValue(event.target.value)} className="h-12 rounded-[3px] border border-[#aeb8bd] px-4 outline-none focus:border-[#515a5f]" /><select value={unit} onChange={(event) => onUnit(event.target.value)} className="h-12 rounded-[3px] border border-[#cfd5d9] bg-white px-4 outline-none">{units.map((item) => <option key={item}>{item}</option>)}</select></div>;
+}
+
+function scoreProduct(product: Product, quantity: number) {
+  if (product.slug === "rfa-modular-sf6-gas-cart") return quantity < 40 ? 100 : quantity <= 100 ? 70 : 20;
+  if (product.slug === "rf051-compact-sf6-gas-recovery") return quantity < 40 ? 90 : quantity <= 100 ? 95 : quantity <= 300 ? 55 : 25;
+  if (product.slug === "rf151-mid-sf6-gas-handling") return quantity <= 100 ? 75 : quantity <= 300 ? 100 : quantity <= 600 ? 85 : 55;
+  if (product.slug === "rf391-mega-sf6-gas-handling") return quantity < 40 ? 35 : quantity <= 100 ? 80 : quantity <= 600 ? 105 : 100;
+  return 0;
 }
