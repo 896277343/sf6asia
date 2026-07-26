@@ -1,6 +1,7 @@
 import { Section, Container } from "@/components/craft";
 import { mainMenu, contentMenu } from "@/menu.config";
 import { siteConfig } from "@/site.config";
+import Image from "next/image";
 import Link from "next/link";
 
 export function Footer() {
@@ -11,10 +12,11 @@ export function Footer() {
           <div className="flex flex-col gap-6 not-prose">
             <Link href="/">
               <h3 className="sr-only">{siteConfig.site_name}</h3>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://www.sf6relations.com/wp-content/uploads/2022/09/logo-1.ico"
-                alt="SF6 Relations Logo"
+              <Image
+                src="/logo.svg"
+                alt="SF6 Relations logo"
+                width={56}
+                height={56}
                 className="h-14 w-14"
               />
             </Link>
@@ -51,7 +53,7 @@ export function Footer() {
             ))}
           </div>
           <div className="flex flex-col gap-2 text-sm">
-            <h5 className="text-base font-black">Content</h5>
+            <h5 className="text-base font-black">Company</h5>
             {Object.entries(contentMenu).map(([key, href]) => (
               <Link
                 className="text-[#e4e8ec] hover:text-white"

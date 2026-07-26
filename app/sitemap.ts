@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { getAllPages, getAllPostsForSitemap } from "@/lib/wordpress";
 import { siteConfig } from "@/site.config";
 import { products } from "@/lib/catalogue-data";
+import { productTopics } from "@/lib/product-topics";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, pages] = await Promise.all([getAllPostsForSitemap(), getAllPages()]);
@@ -21,6 +22,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${siteConfig.site_domain}/products`,
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: `${siteConfig.site_domain}/about`,
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
+      url: `${siteConfig.site_domain}/contact`,
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
+      url: `${siteConfig.site_domain}/quality-and-certifications`,
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
+      url: `${siteConfig.site_domain}/editorial-policy`,
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
+      url: `${siteConfig.site_domain}/tools/service-cart-selector`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${siteConfig.site_domain}/authors/sf6-relations-technical-team`,
+      changeFrequency: "yearly",
+      priority: 0.5,
     },
   ];
 
@@ -44,5 +75,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...staticUrls, ...productUrls, ...pageUrls, ...postUrls];
+  const topicUrls: MetadataRoute.Sitemap = productTopics.map((topic) => ({
+    url: `${siteConfig.site_domain}/solutions/${topic.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [...staticUrls, ...topicUrls, ...productUrls, ...pageUrls, ...postUrls];
 }

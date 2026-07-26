@@ -9,6 +9,8 @@ import { getProduct, products } from "@/lib/catalogue-data";
 import { getFeaturedSpecEntries, getKeySpecEntries } from "@/lib/catalogue-specs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/site.config";
+import { getTopicsForProduct } from "@/lib/product-topics";
+import { buildInquiryUrl } from "@/lib/inquiry-url";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -333,17 +335,40 @@ export default async function ProductPage({ params }: PageProps) {
   const productImages = product.images?.length ? product.images : [product.image];
   const rangeBadge = getRangeBadge(product.range);
   const productUrl = `${siteConfig.site_domain}/products/${product.slug}`;
+  const relatedProducts = products
+    .filter((candidate) => candidate.slug !== product.slug && candidate.group === product.group)
+    .slice(0, 4);
+  const relatedTopics = getTopicsForProduct(product);
+  const productModel = product.specs.Model;
+  const productInquiryUrl = buildInquiryUrl({
+    product: { article: product.article, name: product.name, slug: product.slug },
+    sourcePath: `/products/${product.slug}`,
+  });
+  const productFaqs: Array<[string, string]> = [
+    [`What is ${product.name} used for?`, `${product.name} is intended for ${product.application.toLowerCase()}. ${product.summary}`],
+    [`Which product group does ${product.article} belong to?`, `${product.article} is listed in the ${product.group} product group within the ${product.range} range.`],
+    [`What should be confirmed before selecting ${product.article}?`, `Confirm the application, gas conditions, required performance, utilities, connection interfaces, site environment, quantity, destination, and required technical documents.`],
+    [`Are standards and certificates available for ${product.article}?`, `Applicable standards, declarations, calibration or inspection records, and certificate availability depend on the selected model and destination. Confirm required documents in writing during the inquiry.`],
+  ];
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": `${productUrl}#product`,
     name: product.name,
     description: product.summary,
-    sku: product.article,
+    ...(productModel ? { sku: productModel, mpn: productModel, model: productModel } : { model: product.article }),
     url: productUrl,
     image: productImages.map((image) => new URL(image, siteConfig.site_domain).toString()),
     brand: { "@type": "Brand", name: "Relations" },
+    manufacturer: { "@id": `${siteConfig.site_domain}/#organization` },
     category: product.group,
+    audience: { "@type": "BusinessAudience", audienceType: "Industrial and utility technical buyers" },
+    keywords: product.badges.join(", "),
+    isRelatedTo: relatedProducts.map((related) => ({
+      "@type": "Product",
+      name: related.name,
+      url: `${siteConfig.site_domain}/products/${related.slug}`,
+    })),
     additionalProperty: allSpecs.map(([name, value]) => ({
       "@type": "PropertyValue",
       name,
@@ -359,10 +384,19 @@ export default async function ProductPage({ params }: PageProps) {
       { "@type": "ListItem", position: 3, name: product.name, item: productUrl },
     ],
   };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: productFaqs.map(([question, answer]) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
 
   return (
     <main className="bg-white">
-      <JsonLd data={[productSchema, breadcrumbSchema]} />
+      <JsonLd data={[productSchema, breadcrumbSchema, faqSchema]} />
       <section className="border-b border-[#d8dde0] bg-[#f1f3f4]">
         <div className="mx-auto max-w-[1580px] px-4 py-5 sm:px-6 lg:px-10">
           <nav className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#4d565b]">
@@ -540,6 +574,49 @@ export default async function ProductPage({ params }: PageProps) {
                 </section>
               ) : null}
 
+              <section className="min-w-0 rounded-[6px] border border-[#d8dde0] bg-white">
+                <div className="border-b border-[#d8dde0] bg-[#f1f3f4] px-5 py-4 md:px-6">
+                  <h2 className="text-2xl font-black text-[#20282d]">Application and Selection Checklist</h2>
+                </div>
+                <div className="p-5 md:p-6">
+                  <p className="leading-8 text-[#4d565b]">This product is listed for <strong>{product.application.toLowerCase()}</strong>. Before selection, provide the following project information so the configuration can be reviewed against the actual operating conditions.</p>
+                  <ul className="mt-5 grid gap-3 md:grid-cols-2">
+                    {["Gas composition and operating conditions", "Required range, capacity, flow, or response", "Power supply, interfaces, and installation space", "Site environment and destination country", "Quantity, schedule, and operating workflow", "Required standards, drawings, tests, and certificates"].map((item) => (
+                      <li key={item} className="flex gap-3 border border-[#e5e9eb] bg-[#fbfcfc] p-4 text-sm text-[#20282d]"><CheckCircle2 className="h-5 w-5 shrink-0 text-[#7f9f18]" />{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+
+              <section className="min-w-0 rounded-[6px] border border-[#d8dde0] bg-white">
+                <div className="border-b border-[#d8dde0] bg-[#f1f3f4] px-5 py-4 md:px-6"><h2 className="text-2xl font-black text-[#20282d]">Standards, Documentation, and Project Fit</h2></div>
+                <div className="space-y-4 p-5 leading-8 text-[#4d565b] md:p-6">
+                  <p>Product suitability is determined by the selected model, configuration, operating conditions, interfaces, and destination requirements. A matching product in the same group is not automatically interchangeable.</p>
+                  <p>Standards, declarations, calibration records, inspection documents, drawings, manuals, commissioning, training, and test scope vary by product and contract. State every required item in the inquiry and confirm it in writing before purchase.</p>
+                  <p>Typical application descriptions on this page are selection references, not claims about a named customer installation. Final project fit requires review of the actual site data.</p>
+                </div>
+              </section>
+
+              <section className="min-w-0 rounded-[6px] border border-[#d8dde0] bg-white">
+                <div className="border-b border-[#d8dde0] bg-[#f1f3f4] px-5 py-4 md:px-6"><h2 className="text-2xl font-black text-[#20282d]">Frequently Asked Questions</h2></div>
+                <div className="grid gap-3 p-5 md:p-6">{productFaqs.map(([question, answer]) => <details key={question} className="border border-[#e5e9eb] p-4"><summary className="cursor-pointer font-black text-[#20282d]">{question}</summary><p className="mt-3 leading-7 text-[#4d565b]">{answer}</p></details>)}</div>
+              </section>
+
+              {relatedTopics.length || relatedProducts.length ? (
+                <section className="min-w-0 rounded-[6px] border border-[#d8dde0] bg-white">
+                  <div className="border-b border-[#d8dde0] bg-[#f1f3f4] px-5 py-4 md:px-6"><h2 className="text-2xl font-black text-[#20282d]">Related Selection Guides and Products</h2></div>
+                  <div className="p-5 md:p-6">
+                    {relatedTopics.length ? <div className="flex flex-wrap gap-3">{relatedTopics.map((topic) => <Link key={topic.slug} href={`/solutions/${topic.slug}`} className="border border-[#eb690b] px-4 py-3 text-sm font-black text-[#c95608] hover:bg-[#fff5ed]">{topic.shortTitle}</Link>)}</div> : null}
+                    {relatedProducts.length ? <div className="mt-6 grid gap-3 md:grid-cols-2">{relatedProducts.map((related) => <Link key={related.slug} href={`/products/${related.slug}`} className="flex items-center justify-between gap-4 border border-[#e5e9eb] bg-[#fbfcfc] p-4 font-bold text-[#20282d] hover:border-[#eb690b]"><span>{related.name}</span><ChevronRight className="h-4 w-4 shrink-0 text-[#eb690b]" /></Link>)}</div> : null}
+                  </div>
+                </section>
+              ) : null}
+
+              <aside className="border-l-4 border-[#eb690b] bg-[#fff7f1] p-5 text-sm leading-7 text-[#4d565b]">
+                <p><strong className="text-[#20282d]">Content owner:</strong> <Link className="underline" href="/authors/sf6-relations-technical-team">SF6 Relations Technical Editorial Team</Link></p>
+                <p><strong className="text-[#20282d]">Review method:</strong> Product fields are checked against the maintained catalogue data and flagged for project-specific confirmation. See our <Link className="underline" href="/editorial-policy">editorial and technical review policy</Link>.</p>
+              </aside>
+
               <section className="min-w-0 overflow-hidden rounded-[6px] border border-[#d8dde0] bg-white">
                 <div className="flex flex-col gap-2 border-b border-[#d8dde0] bg-[#f1f3f4] px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6">
                   <h2 className="text-2xl font-black text-[#20282d]">Product Images</h2>
@@ -569,7 +646,9 @@ export default async function ProductPage({ params }: PageProps) {
                 ))}
               </ul>
               <a
-                href={`mailto:sales@sf6relations.com?subject=${encodeURIComponent(`Inquiry ${product.article}`)}`}
+                href={productInquiryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-[4px] bg-[#eb690b] px-5 text-sm font-black uppercase tracking-wide text-white hover:bg-[#c95608]"
               >
                 Contact sales

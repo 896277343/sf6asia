@@ -3,13 +3,15 @@ export const mainMenu = {
   home: "/",
   "product catalogue": "/products",
   manuals: "/#services",
-  tools: "/#tools",
-  applications: "/#applications",
+  tools: "/tools/service-cart-selector",
+  applications: "/products#technical-applications",
   blog: "/posts",
+  about: "/about",
 };
 
 export const contentMenu = {
-  categories: "/posts/categories",
-  tags: "/posts/tags",
-  authors: "/posts/authors",
+  about: "/about",
+  contact: "/contact",
+  "quality & documentation": "/quality-and-certifications",
+  "editorial policy": "/editorial-policy",
 };

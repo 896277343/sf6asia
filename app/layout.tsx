@@ -58,7 +58,22 @@ export default function RootLayout({
               name: siteConfig.site_name,
               url: siteConfig.site_domain,
               logo: `${siteConfig.site_domain}/logo.svg`,
-              email: "sales@sf6relations.com",
+              email: siteConfig.site_email,
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: siteConfig.site_address.street,
+                addressLocality: siteConfig.site_address.locality,
+                addressRegion: siteConfig.site_address.region,
+                addressCountry: siteConfig.site_address.country,
+              },
+              contactPoint: [
+                {
+                  "@type": "ContactPoint",
+                  contactType: "sales and technical support",
+                  email: siteConfig.site_email,
+                  availableLanguage: ["English", "Chinese"],
+                },
+              ],
             },
             {
               "@context": "https://schema.org",
@@ -67,6 +82,7 @@ export default function RootLayout({
               name: siteConfig.site_name,
               url: siteConfig.site_domain,
               publisher: { "@id": `${siteConfig.site_domain}/#organization` },
+              inLanguage: "en",
             },
           ]}
         />

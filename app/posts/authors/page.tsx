@@ -8,6 +8,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "All Authors",
   description: "Browse all authors of our blog posts",
+  robots: { index: false, follow: true },
   alternates: {
     canonical: "/posts/authors",
   },
