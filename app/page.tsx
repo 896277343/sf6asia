@@ -9,6 +9,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { products } from "@/lib/catalogue-data";
+import { buildInquiryUrl } from "@/lib/inquiry-url";
 
 const productAreas = [
   {
@@ -64,25 +65,25 @@ const services = [
   {
     title: "Documentation",
     body: "Product brochures, manuals, and technical information for daily engineering use.",
-    href: "mailto:sales@sf6relations.com?subject=Documentation%20request",
+    href: buildInquiryUrl({ subject: "Documentation request", sourcePath: "/#services" }),
     icon: FileText,
   },
   {
     title: "Service and Maintenance",
     body: "Support for equipment maintenance planning, servicing requests, and operating questions.",
-    href: "mailto:sales@sf6relations.com?subject=Service%20and%20Maintenance",
+    href: buildInquiryUrl({ subject: "Service and maintenance request", sourcePath: "/#services" }),
     icon: Wrench,
   },
   {
     title: "Application Support",
     body: "Discuss switchgear, utility, GIS manufacturing, or hydrogen generator use cases with our team.",
-    href: "mailto:sales@sf6relations.com?subject=Application%20Support",
+    href: buildInquiryUrl({ subject: "Application support request", sourcePath: "/#services" }),
     icon: Headphones,
   },
   {
     title: "Direct Contact",
     body: "Reach sales and engineering support directly for product matching, quotations, and lead time checks.",
-    href: "mailto:sales@sf6relations.com?subject=Direct%20Contact",
+    href: buildInquiryUrl({ subject: "Direct product contact", sourcePath: "/#services" }),
     icon: LifeBuoy,
   },
 ];
@@ -93,7 +94,7 @@ export default function Home() {
       <section className="relative overflow-hidden bg-[#262f33]">
         <div className="absolute inset-0">
           <Image
-            src="https://www.sf6relations.com/wp-content/uploads/2023/02/SF6-Gas-Maintenance-Equipment-Manufacturer-2s.jpg"
+            src="/pic/sf6-gas-equipment-hero.jpg"
             alt="SF6 Relations gas equipment"
             fill
             priority
@@ -274,6 +275,8 @@ export default function Home() {
                 <a
                   key={service.title}
                   href={service.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="rounded-sm bg-white p-6 shadow-sm transition hover:shadow-lg"
                 >
                   <Icon className="h-10 w-10 text-[#eb690b]" />
@@ -290,7 +293,9 @@ export default function Home() {
 
           <div className="mt-10 flex justify-center">
             <a
-              href="mailto:sales@sf6relations.com?subject=Catalogue%20Support"
+              href={buildInquiryUrl({ subject: "Catalogue support", sourcePath: "/#services" })}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex h-14 items-center gap-3 rounded-sm bg-[#262f33] px-6 text-sm font-black uppercase tracking-wide text-white transition hover:bg-[#495156]"
             >
               Contact SF6 Relations

@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Mail, ShoppingBag } from "lucide-react";
+import { ArrowLeft, Send, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { buildInquiryUrl } from "@/lib/inquiry-url";
 
 type ProductDetailActionsProps = {
   article: string;
@@ -25,7 +26,10 @@ export function ProductDetailActions({ article, name, slug }: ProductDetailActio
   }, [inquiry]);
 
   const inInquiry = inquiry.includes(slug);
-  const mailBody = encodeURIComponent(`Product no. ${article} - ${name}\n\nApplication:\nQuantity:\nGas conditions:\n`);
+  const inquiryUrl = buildInquiryUrl({
+    product: { article, name, slug },
+    sourcePath: `/products/${slug}`,
+  });
 
   return (
     <div className="grid min-w-0 gap-3 sm:grid-cols-3">
@@ -50,11 +54,13 @@ export function ProductDetailActions({ article, name, slug }: ProductDetailActio
       </Link>
 
       <a
-        href={`mailto:sales@sf6relations.com?subject=${encodeURIComponent(`Product inquiry ${article}`)}&body=${mailBody}`}
+        href={inquiryUrl}
+        target="_blank"
+        rel="noopener noreferrer"
         className="inline-flex h-[52px] min-w-0 items-center justify-center gap-2 rounded-[4px] bg-[#20282d] px-3 text-center text-sm font-black uppercase leading-tight tracking-wide text-white transition hover:bg-[#4d565b]"
       >
-        <Mail className="h-5 w-5" />
-        Contact sales
+        <Send className="h-5 w-5" />
+        Send inquiry
       </a>
     </div>
   );

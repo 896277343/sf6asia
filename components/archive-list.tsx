@@ -21,7 +21,7 @@ export function ArchiveList<T extends { id: number | string }>({
     <Section>
       <Container className="space-y-6">
         <Prose className="mb-8">
-          <h2>{title}</h2>
+          <h1>{title}</h1>
           {items.length > 0 ? (
             <ul className="grid">
               {items.map((item) => (

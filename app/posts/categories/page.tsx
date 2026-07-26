@@ -8,6 +8,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "All Categories",
   description: "Browse all categories of our blog posts",
+  robots: { index: false, follow: true },
   alternates: {
     canonical: "/posts/categories",
   },

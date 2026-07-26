@@ -20,6 +20,7 @@ import {
 } from "@/lib/catalogue-data";
 import { getKeySpecEntries } from "@/lib/catalogue-specs";
 import { cn } from "@/lib/utils";
+import { buildInquiryUrl } from "@/lib/inquiry-url";
 
 type CatalogueAppProps = {
   compact?: boolean;
@@ -315,11 +316,17 @@ function Counter({ label, value, strong = false }: { label: string; value: numbe
 }
 
 function InquiryButton({ inquiryProducts }: { inquiryProducts: Product[] }) {
+  const inquiryUrl = buildInquiryUrl({
+    products: inquiryProducts,
+    subject: "SF6 and hydrogen equipment inquiry list",
+    sourcePath: "/products",
+  });
+
   return (
     <a
-      href={`mailto:sales@sf6relations.com?subject=SF6%20and%20hydrogen%20equipment%20inquiry&body=${encodeURIComponent(
-        inquiryProducts.map((product) => `${product.article} - ${product.name}`).join("\n"),
-      )}`}
+      href={inquiryUrl}
+      target="_blank"
+      rel="noopener noreferrer"
       className="inline-flex h-12 items-center justify-center gap-2 bg-[#20282d] px-5 text-sm font-black uppercase text-white transition hover:bg-[#4d565b]"
     >
       <ShoppingBag className="h-4 w-4" />

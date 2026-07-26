@@ -3,6 +3,7 @@ import { MobileNav } from "@/components/nav/mobile-nav";
 import { mainMenu } from "@/menu.config";
 import { siteConfig } from "@/site.config";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 import Link from "next/link";
 import { Heart, Search, ShoppingBag } from "lucide-react";
 
@@ -26,13 +27,15 @@ export function Nav({ className, children, id }: NavProps) {
           className="hover:opacity-75 transition-all flex gap-4 items-center"
           href="/"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://www.sf6relations.com/wp-content/uploads/2022/09/logo-1.ico"
-            alt="SF6 Relations Logo"
+          <Image
+            src="/logo.svg"
+            alt="SF6 Relations logo"
+            width={44}
+            height={44}
+            priority
             className="h-11 w-11"
           />
-          <h2 className="text-sm font-black text-[#262f33]">{siteConfig.site_name}</h2>
+          <span className="text-sm font-black text-[#262f33]">{siteConfig.site_name}</span>
         </Link>
         {children}
         <div className="flex items-center gap-2">
