@@ -50,16 +50,16 @@ const productManualCopy: Record<
   },
   "rf391-mega-sf6-gas-handling": {
     intro: [
-      "The RF-391 Series is a Mega SF6 gas handling unit for large-volume SF6 gas service. It is designed for 50 to 400 kg SF6 gas recovery, evacuation, refilling, and maintenance work.",
-      "This large RF Series recovery unit is suitable for 110 kV to 500 kV GIS equipment. It is a practical choice for utility-scale gas maintenance, large substations, high-voltage switchgear factories, and SF6 filling stations.",
+      "The RF-391 Series is a Mega SF6 gas handling unit for large-volume SF6 gas service. The published selection range is approximately 200 to 500 kg of SF6 per service operation.",
+      "This large RF Series recovery unit is suitable for large GIS and high-voltage SF6 equipment. It is a practical choice for utility-scale gas maintenance, large substations, high-voltage switchgear factories, and SF6 filling stations.",
       "The system offers rich configuration options, including one-button or touch screen control, different vacuum compressor stages, several vacuum pump and Roots pump choices, and storage tank options up to 600 L.",
     ],
     advantages: [
-      "Designed for 50 to 400 kg large-volume SF6 gas handling in GIS equipment",
-      "Up to 72 standard configuration combinations support complex field requirements",
+      "Designed for approximately 200 to 500 kg large-volume SF6 gas handling in GIS equipment",
+      "Multiple compressor, vacuum pump, Roots pump, voltage, and storage-tank options support project-specific requirements",
       "Oil-free compressor and oil-free vacuum compressor help keep recovered gas clean",
-      "Final recovery vacuum can reach below 1 mbar and meets IEC 62271-4 requirements",
-      "Gas booster system can fill a 40 L cylinder with liquid SF6 in about 5 minutes",
+      "The current published configuration specifies SF6 recovery down to below 0.1 mbar",
+      "Built-in liquid filling equipment can fill a 70 L cylinder in about 5 minutes",
       "Built-in filter removes moisture and impurities, and the molecular sieve supports online regeneration",
       "Touch screen one-button operation and built-in SF6 gas cooling system improve automation",
       "Optional storage tanks from no tank to 600 L allow flexible project matching",
@@ -74,9 +74,9 @@ const productManualCopy: Record<
           columns: ["Code", "Meaning", "Available options"],
           rows: [
             ["K / T", "Control mode", "K = one-button control; T = touch screen control"],
-            ["A1 / A2 / A3", "Vacuum compressor", "A1 15 m3/h <= 5000 Pa; A2 20 m3/h <= 5 Pa; A3 40 m3/h <= 5 Pa"],
+            ["A1 / A2 / A3", "Vacuum compressor", "A1 15 m3/h <= 5000 Pa; A2 20 m3/h <= 50 Pa; A3 40 m3/h <= 50 Pa"],
             ["B1-B4", "Vacuum pump", "B1 64 m3/h, B2 100 m3/h, B3 200 m3/h, B4 300 m3/h; final vacuum <= 10 Pa"],
-            ["B5 / B6", "Roots pump", "B5 251 m3/h, B6 505 m3/h; final vacuum <= 10 Pa"],
+            ["B5 / B6", "Roots pump", "B5 251 m3/h, B6 505 m3/h; final vacuum <= 0.8 Pa"],
             ["C1-C6", "Storage tank", "C1 no tank, C2 220 L, C3 300 L, C4 400 L, C5 500 L, C6 600 L"],
           ],
         },
@@ -93,12 +93,12 @@ const productManualCopy: Record<
           title: "Standard Equipment Description",
           columns: ["Component", "Specification"],
           rows: [
-            ["Oil-free recovery compressor", "15 m3/h"],
-            ["Oil-free vacuum compressor", "15 m3/h, final vacuum < 1 mbar"],
+            ["Oil-free compressor", "15 m3/h"],
+            ["Oil-free SF6 recovery suction pump", "20 m3/h, final vacuum < 50 Pa; 40 m3/h optional"],
             ["Vacuum pump", "64 m3/h, final vacuum < 10 Pa"],
             ["Cooling system", "3P refrigeration system"],
-            ["Gas booster", "Fills a 40 L cylinder in about 5 minutes"],
-            ["Built-in storage tank", "300 L with weighing function"],
+            ["Liquid filling machine", "Fills a 70 L cylinder in about 5 minutes"],
+            ["Built-in storage tank", "300 L standard published capacity; 600 L optional, with weighing function"],
             ["Filter", "SF6 dehydration and impurity removal"],
             ["Molecular sieve", "Online regeneration supported"],
             ["Touch screen", "Chinese / English operation"],
@@ -157,7 +157,7 @@ const productManualCopy: Record<
   "rf051-compact-sf6-gas-recovery": {
     intro: [
       "The RF-051 Series is a compact SF6 gas recovery unit for vacuum evacuation, gas recovery, gas refilling, and cylinder pressurizing service.",
-      "It is designed for on-site operation and maintenance of SF6 electrical equipment. The compact structure makes it suitable for substations, repair work, and limited-space field environments.",
+      "It is designed for small and medium gas-insulated switchgear, 72.5 to 220 kV circuit breakers, and 110 kV GIS. The compact structure suits substations, repair work, and limited-space field environments.",
       "The equipment is designed and manufactured according to DL/T662 requirements. Different control modes, vacuum pump sizes, and tank options are available for different service tasks.",
     ],
     advantages: [
@@ -167,7 +167,7 @@ const productManualCopy: Record<
       "Safety valves and anti-oil-return protection help reduce gas leakage and oil contamination risk",
       "Molecular sieve filtering and drying technology removes moisture, decomposition products, and solid particles",
       "Oil-free recovery compressor and automatic negative-pressure recovery support clean and efficient gas recovery",
-      "Suitable for 72.5 kV to 110 kV SF6 electrical equipment and 220 kV / 500 kV porcelain column circuit breakers",
+      "Suitable for small and medium gas-insulated switchgear, 72.5 to 220 kV circuit breakers, and 110 kV GIS",
     ],
     selectionGuide: {
       notes: [
@@ -218,7 +218,7 @@ const productManualCopy: Record<
     intro: [
       "The RF-151 Series is a medium SF6 gas handling unit. It is a PLC-controlled semi-intelligent system for SF6 gas recovery, evacuation, refilling, cylinder pressurizing, and vaporized gas output.",
       "The unit is designed for comprehensive gas service on SF6 electrical equipment and switchgear. It is suitable for power utilities, metallurgy, petrochemical plants, high-voltage switchgear factories, research institutes, and training applications.",
-      "RF-151 is built for 110 kV GIS, 220 kV GIS, and 500 kV porcelain column circuit breakers. The design and manufacturing follow DL/T662 requirements.",
+      "RF-151 covers 10 to 40.5 kV gas-insulated switchgear, 72.5 to 330 kV circuit breakers and GIS, and 500 kV circuit-breaker service.",
     ],
     advantages: [
       "10 standard configurations cover one-button or touch screen control, vacuum compressor options, vacuum pump options, and storage tank options",
@@ -226,7 +226,7 @@ const productManualCopy: Record<
       "Four refilling modes are available: direct filling, regulated pressure output, gas-phase pressurizing, and liquid-phase pressurizing",
       "Oil-free recovery compressor and refrigeration liquefaction system improve recovery speed and reduce residual gas",
       "Molecular sieve filtering and drying removes moisture, decomposition products, and other impurities",
-      "Suitable for 110 kV GIS, 220 kV GIS, and 500 kV porcelain column circuit breaker service",
+      "Covers 10 to 40.5 kV gas-insulated switchgear, 72.5 to 330 kV circuit breakers and GIS, and 500 kV circuit breakers",
       "Compact semi-closed protective structure makes operation and maintenance convenient",
       "Real-time inlet and outlet pressure indication supports safer operation",
     ],
@@ -240,7 +240,7 @@ const productManualCopy: Record<
           columns: ["Code", "Meaning", "Available options"],
           rows: [
             ["K / T", "Control mode", "K = one-button control; T = touch screen control"],
-            ["A1 / A2", "Vacuum compressor", "A1 = 15 m3/h <= 5000 Pa; A2 = 20 m3/h <= 5 Pa"],
+            ["A1 / A2", "Vacuum compressor", "A1 = 15 m3/h <= 5000 Pa; A2 = 20 m3/h <= 50 Pa"],
             ["B1 / B2", "Vacuum pump", "B1 = 17 m3/h <= 10 Pa; B2 = 64 m3/h <= 10 Pa"],
             ["C1-C5", "Storage tank", "C1 no tank, C2 120 L, C3 300 L, C4 600 L, C5 1000 L external tank"],
           ],
