@@ -22,7 +22,7 @@ export default function AboutPage() {
       <section className="bg-[#262f33] py-16 text-white lg:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10">
           <p className="text-sm font-black uppercase tracking-[0.22em] text-[#eb690b]">About SF6 Relations</p>
-          <h1 className="mt-5 text-4xl font-black leading-tight md:text-5xl">Technical product discovery for SF6 and hydrogen gas systems</h1>
+          <h1 className="mt-5 text-4xl font-black leading-tight md:text-5xl">Technical Product Discovery for SF6 and Hydrogen Gas Systems</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-[#e4e8ec]">
             SF6 Relations provides a product catalogue and inquiry channel for industrial gas handling, measurement,
             detection, monitoring, recovery, purification, and supporting equipment.
@@ -31,7 +31,7 @@ export default function AboutPage() {
       </section>
       <section className="py-16 lg:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10">
-          <h2 className="text-3xl font-black text-[#262f33]">How we help technical buyers</h2>
+          <h2 className="text-3xl font-black text-[#262f33]">How We Help Technical Buyers</h2>
           <p className="mt-5 max-w-3xl text-base leading-8 text-[#495156]">
             The site helps utilities, switchgear and GIS teams, maintenance providers, and industrial hydrogen users
             identify suitable equipment before starting a technical inquiry.
@@ -47,7 +47,7 @@ export default function AboutPage() {
           </div>
           <div className="mt-12 grid gap-6 border-t border-[#d2d3d5] pt-10 md:grid-cols-2">
             <div>
-              <h2 className="text-2xl font-black text-[#262f33]">Company contact</h2>
+              <h2 className="text-2xl font-black text-[#262f33]">Company Contact</h2>
               <address className="mt-4 not-italic leading-8 text-[#495156]">
                 {siteConfig.site_address.street}<br />
                 {siteConfig.site_address.locality}, {siteConfig.site_address.region}, China

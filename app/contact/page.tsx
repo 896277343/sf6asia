@@ -23,7 +23,7 @@ export default function ContactPage() {
     <main className="bg-white py-16 lg:py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10">
         <p className="text-sm font-black uppercase tracking-[0.22em] text-[#eb690b]">Contact</p>
-        <h1 className="mt-5 text-4xl font-black text-[#262f33] md:text-5xl">Start a technical product inquiry</h1>
+        <h1 className="mt-5 text-4xl font-black text-[#262f33] md:text-5xl">Start a Technical Product Inquiry</h1>
         <p className="mt-6 max-w-3xl text-lg leading-8 text-[#495156]">Contact our sales and technical support channel for product matching, documentation, quotations, and application questions.</p>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           <section className="border border-[#d2d3d5] p-7">
@@ -41,7 +41,7 @@ export default function ContactPage() {
           </section>
         </div>
         <section className="mt-12 bg-[#f1f3f4] p-7 md:p-10">
-          <h2 className="text-2xl font-black text-[#262f33]">Information that helps us review your request</h2>
+          <h2 className="text-2xl font-black text-[#262f33]">Information That Helps Us Review Your Request</h2>
           <ul className="mt-6 grid list-disc gap-3 pl-5 text-[#495156] md:grid-cols-2">
             {inquiryDetails.map((detail) => <li key={detail}>{detail}</li>)}
           </ul>

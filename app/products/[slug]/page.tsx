@@ -70,7 +70,7 @@ const productManualCopy: Record<
       ],
       tables: [
         {
-          title: "Model Selection Rule",
+          title: "Model selection rule",
           columns: ["Code", "Meaning", "Available options"],
           rows: [
             ["K / T", "Control mode", "K = one-button control; T = touch screen control"],
@@ -81,7 +81,7 @@ const productManualCopy: Record<
           ],
         },
         {
-          title: "Typical Model Examples",
+          title: "Typical model examples",
           columns: ["Model", "Control mode", "Vacuum compressor", "Vacuum pump / Roots pump", "Storage tank", "Typical use"],
           rows: [
             ["RF-391KA1B1C3", "One-button", "15 m3/h", "64 m3/h vacuum pump", "300 L", "Standard configuration"],
@@ -90,7 +90,7 @@ const productManualCopy: Record<
           ],
         },
         {
-          title: "Standard Equipment Description",
+          title: "Standard equipment description",
           columns: ["Component", "Specification"],
           rows: [
             ["Oil-free compressor", "15 m3/h"],
@@ -128,7 +128,7 @@ const productManualCopy: Record<
       ],
       tables: [
         {
-          title: "Standard Configuration",
+          title: "Standard configuration",
           columns: ["Item", "Specification"],
           rows: [
             ["Oil-free compressor", "1 unit, 4 m3/h"],
@@ -144,7 +144,7 @@ const productManualCopy: Record<
           ],
         },
         {
-          title: "Optional Configuration",
+          title: "Optional configuration",
           columns: ["Option", "Description"],
           rows: [
             ["RFA8", "2 x 4 m3/h compressors, 1 x 16 m3/h vacuum compressor, 1 gas cooling system, 1 main control panel"],
@@ -175,7 +175,7 @@ const productManualCopy: Record<
       ],
       tables: [
         {
-          title: "Model Selection Rule",
+          title: "Model selection rule",
           columns: ["Code", "Meaning", "Available options"],
           rows: [
             ["H / K / T", "Control mode", "H = manual, K = one-button, T = touch screen"],
@@ -184,7 +184,7 @@ const productManualCopy: Record<
           ],
         },
         {
-          title: "Available RF-051 Models",
+          title: "Available RF-051 models",
           columns: ["Model", "Control mode", "Vacuum pump", "Storage tank"],
           rows: [
             ["RF-051HB1C1", "Manual", "17 m3/h", "No tank"],
@@ -202,7 +202,7 @@ const productManualCopy: Record<
           ],
         },
         {
-          title: "Standard Accessories",
+          title: "Standard accessories",
           columns: ["Accessory", "Specification", "Use"],
           rows: [
             ["Recovery hose", "DN19 x 10 m, DN20 self-sealing coupling on one end, ball valve and cylinder connector on the other end", "Gas recovery"],
@@ -236,7 +236,7 @@ const productManualCopy: Record<
       ],
       tables: [
         {
-          title: "Model Selection Rule",
+          title: "Model selection rule",
           columns: ["Code", "Meaning", "Available options"],
           rows: [
             ["K / T", "Control mode", "K = one-button control; T = touch screen control"],
@@ -246,7 +246,7 @@ const productManualCopy: Record<
           ],
         },
         {
-          title: "Available RF-151 Models",
+          title: "Available RF-151 models",
           columns: ["Model", "Control mode", "Vacuum compressor", "Vacuum pump", "Storage tank"],
           rows: [
             ["RF-151KA1B1C1", "One-button", "15 m3/h", "17 m3/h", "No tank"],
@@ -262,7 +262,7 @@ const productManualCopy: Record<
           ],
         },
         {
-          title: "Standard Accessories",
+          title: "Standard accessories",
           columns: ["Accessory", "Specification", "Use"],
           rows: [
             ["Recovery hose", "DN19 x 10 m, DN20 self-sealing coupling on one end, ball valve and cylinder connector on the other end", "Gas recovery"],
@@ -628,7 +628,7 @@ export default async function ProductPage({ params }: PageProps) {
 
             <aside className="min-w-0 rounded-[6px] bg-[#20282d] p-6 text-white lg:sticky lg:top-24 lg:self-start">
               <p className="text-xs font-black uppercase tracking-[0.18em] text-[#eb690b]">Product support</p>
-              <h2 className="mt-2 text-2xl font-black">Engineering inquiry</h2>
+              <h2 className="mt-2 text-2xl font-black">Engineering Inquiry</h2>
               <p className="mt-3 leading-7 text-[#d8dde0]">
                 Send the product number, application scenario, gas conditions, and quantity to receive a matching
                 recommendation.

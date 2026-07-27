@@ -32,7 +32,7 @@ export function ProductDetailActions({ article, name, slug }: ProductDetailActio
         type="button"
         onClick={() => setInquiry((current) => toggleStoredItem(current, slug))}
         className={cn(
-          "inline-flex h-[52px] min-w-0 items-center justify-center gap-2 rounded-[4px] px-3 text-center text-sm font-black uppercase leading-tight tracking-wide text-white transition",
+          "inline-flex h-[52px] min-w-0 items-center justify-center gap-2 rounded-[4px] px-3 text-center text-sm font-black leading-tight tracking-wide text-white transition",
           inInquiry ? "bg-[#4d565b] hover:bg-[#20282d]" : "bg-[#eb690b] hover:bg-[#c95608]",
         )}
       >
@@ -42,7 +42,7 @@ export function ProductDetailActions({ article, name, slug }: ProductDetailActio
 
       <Link
         href="/products"
-        className="inline-flex h-[52px] min-w-0 items-center justify-center gap-2 rounded-[4px] border border-[#bfc8ce] bg-white px-3 text-center text-sm font-black uppercase leading-tight tracking-wide text-[#20282d] transition hover:bg-[#eef2f4]"
+        className="inline-flex h-[52px] min-w-0 items-center justify-center gap-2 rounded-[4px] border border-[#bfc8ce] bg-white px-3 text-center text-sm font-black leading-tight tracking-wide text-[#20282d] transition hover:bg-[#eef2f4]"
       >
         <ArrowLeft className="h-5 w-5" />
         Back to catalogue

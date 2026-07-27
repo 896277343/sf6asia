@@ -82,7 +82,7 @@ export function InquiryDialog({
           setOpen(true);
         }}
         className={cn(
-          "inline-flex h-[52px] items-center justify-center gap-2 rounded-[4px] bg-[#20282d] px-4 text-sm font-black uppercase tracking-wide text-white transition hover:bg-[#4d565b]",
+          "inline-flex h-[52px] items-center justify-center gap-2 rounded-[4px] bg-[#20282d] px-4 text-sm font-black tracking-wide text-white transition hover:bg-[#4d565b]",
           buttonClassName,
         )}
       >
@@ -102,7 +102,7 @@ export function InquiryDialog({
             <div className="flex items-start justify-between border-b border-[#d8dde0] px-5 py-5 sm:px-7">
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.18em] text-[#eb690b]">Product inquiry</p>
-                <h2 id={titleId} className="mt-2 text-2xl font-black text-[#20282d]">Request product information</h2>
+                <h2 id={titleId} className="mt-2 text-2xl font-black text-[#20282d]">Request Product Information</h2>
               </div>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close inquiry form" className="rounded-full p-2 text-[#4d565b] hover:bg-[#eef2f4]">
                 <X className="h-5 w-5" />
@@ -135,7 +135,7 @@ export function InquiryDialog({
                   <textarea name="message" required minLength={5} maxLength={2000} defaultValue={`Please send specifications, quotation, delivery time, and configuration options for ${productLabel}.`} rows={5} className="w-full rounded-[3px] border border-[#bfc8ce] px-4 py-3 outline-none focus:border-[#eb690b]" />
                 </label>
                 {status === "error" ? <p className="sm:col-span-2 rounded-[3px] bg-red-50 p-3 text-sm font-semibold text-red-700">{error}</p> : null}
-                <button disabled={status === "submitting"} type="submit" className="inline-flex h-12 items-center justify-center gap-2 rounded-[4px] bg-[#eb690b] px-7 font-black uppercase tracking-wide text-white hover:bg-[#c95608] disabled:cursor-wait disabled:opacity-70 sm:col-span-2">
+                <button disabled={status === "submitting"} type="submit" className="inline-flex h-12 items-center justify-center gap-2 rounded-[4px] bg-[#eb690b] px-7 font-black tracking-wide text-white hover:bg-[#c95608] disabled:cursor-wait disabled:opacity-70 sm:col-span-2">
                   {status === "submitting" ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
                   {status === "submitting" ? "Submitting" : "Submit inquiry"}
                 </button>

@@ -20,13 +20,13 @@ export default function QualityPage() {
       <section className="bg-[#262f33] py-16 text-white lg:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10">
           <p className="text-sm font-black uppercase tracking-[0.22em] text-[#eb690b]">Quality and documentation</p>
-          <h1 className="mt-5 text-4xl font-black leading-tight md:text-5xl">Confirming the right product and evidence for each project</h1>
+          <h1 className="mt-5 text-4xl font-black leading-tight md:text-5xl">Confirming the Right Product and Evidence for Each Project</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-[#e4e8ec]">Quality requirements depend on the product model, application, destination, and contract. Our process puts those requirements into the technical review before an order is finalized.</p>
         </div>
       </section>
       <section className="py-16 lg:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10">
-          <h2 className="text-3xl font-black text-[#262f33]">Technical review process</h2>
+          <h2 className="text-3xl font-black text-[#262f33]">Technical Review Process</h2>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {process.map(([number, title, body]) => (
               <article key={number} className="border border-[#d2d3d5] p-7">
@@ -37,7 +37,7 @@ export default function QualityPage() {
             ))}
           </div>
           <aside className="mt-12 border-l-4 border-[#eb690b] bg-[#f1f3f4] p-7">
-            <h2 className="text-2xl font-black text-[#262f33]">Standards and certificates</h2>
+            <h2 className="text-2xl font-black text-[#262f33]">Standards and Certificates</h2>
             <p className="mt-4 leading-8 text-[#495156]">Standards, declarations, inspection records, and certificate availability vary by product, model, configuration, and destination market. Required documents should be listed in the inquiry and confirmed in writing before purchase.</p>
           </aside>
           <div className="mt-10 flex flex-wrap gap-3">

@@ -19,7 +19,7 @@ export default function TechnicalTeamPage() {
         <h1 className="mt-5 text-4xl font-black text-[#262f33] md:text-5xl">SF6 Relations Technical Editorial Team</h1>
         <p className="mt-6 text-lg leading-8 text-[#495156]">This organizational team maintains the structure and clarity of the SF6 Relations product catalogue and selection content. It is used instead of assigning technical claims to an unnamed individual.</p>
         <section className="mt-12 border border-[#d2d3d5] bg-[#f7f8f8] p-7">
-          <h2 className="text-2xl font-black text-[#262f33]">Editorial responsibilities</h2>
+          <h2 className="text-2xl font-black text-[#262f33]">Editorial Responsibilities</h2>
           <ul className="mt-5 list-disc space-y-3 pl-5 leading-7 text-[#495156]"><li>Maintain product names, groups, applications, images, and available specification fields.</li><li>Separate catalogue facts from project-specific requirements and marketing interpretation.</li><li>Identify information that must be confirmed for the selected model, contract, and destination.</li><li>Correct outdated, inconsistent, or unsupported catalogue content when identified.</li></ul>
         </section>
         <p className="mt-8 leading-8 text-[#495156]">The team page does not claim personal engineering licenses, independent laboratory status, or third-party certification. Product suitability and document availability are confirmed during the technical inquiry.</p>

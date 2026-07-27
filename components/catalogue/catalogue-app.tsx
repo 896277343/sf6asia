@@ -136,7 +136,7 @@ export function CatalogueApp({ compact = false }: CatalogueAppProps) {
                 Product catalogue
               </p>
               <h1 className="mt-2 text-3xl font-black leading-tight text-[#20282d] md:text-5xl">
-                Find product
+                Find Product
               </h1>
               <p className="mt-3 max-w-3xl text-sm leading-6 text-[#4d565b] md:text-base">
                 Search SF6 gas handling equipment, hydrogen detection, measuring devices, fittings, and complete
@@ -175,7 +175,7 @@ export function CatalogueApp({ compact = false }: CatalogueAppProps) {
 
             <button
               type="submit"
-              className="inline-flex h-12 items-center justify-center gap-2 self-end bg-[#eb690b] px-7 text-sm font-black uppercase text-white transition hover:bg-[#c95608]"
+              className="inline-flex h-12 items-center justify-center gap-2 self-end bg-[#eb690b] px-7 text-sm font-black text-white transition hover:bg-[#c95608]"
             >
               <Search className="h-4 w-4" />
               Search
@@ -184,7 +184,7 @@ export function CatalogueApp({ compact = false }: CatalogueAppProps) {
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex h-12 items-center justify-center gap-2 self-end border border-[#20282d] bg-white px-5 text-sm font-black uppercase text-[#20282d] transition hover:bg-[#eef1f2]"
+              className="inline-flex h-12 items-center justify-center gap-2 self-end border border-[#20282d] bg-white px-5 text-sm font-black text-[#20282d] transition hover:bg-[#eef1f2]"
             >
               <RotateCcw className="h-4 w-4" />
               Reset
@@ -211,7 +211,7 @@ export function CatalogueApp({ compact = false }: CatalogueAppProps) {
         <div className="mt-7 flex flex-col gap-3 border-b border-[#d8dde0] pb-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.16em] text-[#eb690b]">Product overview</p>
-            <h2 className="mt-1 text-2xl font-black text-[#20282d]">Products matching your selection</h2>
+            <h2 className="mt-1 text-2xl font-black text-[#20282d]">Products Matching Your Selection</h2>
           </div>
           <p className="text-sm font-semibold text-[#4d565b]">
             {filteredProducts.length} products with visible key parameters

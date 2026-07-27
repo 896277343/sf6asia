@@ -110,7 +110,7 @@ export function ServiceCartSelector() {
                       {active ? "Selected" : "Select"}
                     </button>
                     <Link href={`/products/${product.slug}`} className="mt-4 inline-flex items-center gap-2 text-sm text-black hover:text-[#eb690b]">
-                      <ArrowUpRight className="h-4 w-4" /> More Details
+                      <ArrowUpRight className="h-4 w-4" /> More details
                     </Link>
                   </article>
                 );
@@ -129,7 +129,7 @@ export function ServiceCartSelector() {
 
       <section className="mt-10 rounded-[7px] border border-[#e2e6e8] bg-white p-5 sm:p-8 lg:p-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div><p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#8a949a]">Step 2</p><h2 className="mt-2 text-3xl font-normal text-black">Product comparison</h2></div>
+          <div><p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#8a949a]">Step 2</p><h2 className="mt-2 text-3xl font-normal text-black">Product Comparison</h2></div>
           <p className="text-sm text-[#5f686d]">{selectedProducts.length} of 3 selected</p>
         </div>
         {selectedProducts.length ? (
@@ -154,7 +154,7 @@ export function ServiceCartSelector() {
       {selectedProducts.length ? (
         <section className="mt-10 rounded-[7px] bg-[#f1f3f4] p-6 sm:p-8 lg:p-10">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#8a949a]">Step 3</p>
-          <h2 className="mt-2 text-3xl font-normal text-black">Choose product</h2>
+          <h2 className="mt-2 text-3xl font-normal text-black">Choose Product</h2>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-[#5f686d]">Send the selected product and current selection parameters directly to our inquiry system.</p>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {selectedProducts.map((product) => (

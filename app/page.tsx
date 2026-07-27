@@ -68,19 +68,19 @@ const services = [
     icon: FileText,
   },
   {
-    title: "Service and Maintenance",
+    title: "Service and maintenance",
     body: "Support for equipment maintenance planning, servicing requests, and operating questions.",
     href: "/contact",
     icon: Wrench,
   },
   {
-    title: "Application Support",
+    title: "Application support",
     body: "Discuss switchgear, utility, GIS manufacturing, or hydrogen generator use cases with our team.",
     href: "/contact",
     icon: Headphones,
   },
   {
-    title: "Direct Contact",
+    title: "Direct contact",
     body: "Reach sales and engineering support directly for product matching, quotations, and lead time checks.",
     href: "/contact",
     icon: LifeBuoy,
@@ -109,7 +109,7 @@ export default function Home() {
               SF6 Gas Equipment Catalogue and Inquiry Application
             </p>
             <h1 className="mt-5 text-4xl font-black leading-tight text-white md:text-6xl">
-              Gas handling, monitoring, and analysis solutions for SF6 and hydrogen systems
+              Gas Handling, Monitoring, and Analysis Solutions for SF6 and Hydrogen Systems
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-[#e4e8ec]">
               Built around your own product portfolio, this application helps customers move from product discovery to
@@ -119,14 +119,14 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/products"
-                className="inline-flex h-14 items-center gap-3 rounded-sm bg-[#eb690b] px-6 text-sm font-black uppercase tracking-wide text-white shadow-lg transition hover:bg-[#c95608]"
+                className="inline-flex h-14 items-center gap-3 rounded-sm bg-[#eb690b] px-6 text-sm font-black tracking-wide text-white shadow-lg transition hover:bg-[#c95608]"
               >
                 Find product
                 <ArrowRight className="h-5 w-5" />
               </Link>
               <a
                 href="#product-areas"
-                className="inline-flex h-14 items-center gap-3 rounded-sm border border-white/35 bg-white/10 px-6 text-sm font-black uppercase tracking-wide text-white transition hover:bg-white/15"
+                className="inline-flex h-14 items-center gap-3 rounded-sm border border-white/35 bg-white/10 px-6 text-sm font-black tracking-wide text-white transition hover:bg-white/15"
               >
                 Explore product areas
               </a>
@@ -146,7 +146,7 @@ export default function Home() {
           <div className="flex flex-col gap-4 border-l-4 border-[#eb690b] pl-5 md:max-w-5xl">
             <p className="text-sm font-black uppercase tracking-[0.22em] text-[#eb690b]">Our product world</p>
             <h2 className="text-3xl font-black text-[#262f33] md:text-4xl">
-              Find equipment by the way customers work on gas systems
+              Find Equipment by the Way Customers Work on Gas Systems
             </h2>
             <p className="max-w-3xl text-base leading-8 text-[#495156]">
               Four practical product families guide buyers from the first maintenance task to the correct equipment
@@ -174,7 +174,7 @@ export default function Home() {
                     {item.title}
                   </h3>
                   <p className="mt-3 text-xs leading-6 text-[#495156] sm:mt-4 sm:text-sm sm:leading-7">{item.body}</p>
-                  <span className="mt-auto inline-flex items-center gap-2 pt-4 text-xs font-black uppercase tracking-wide text-[#262f33] sm:pt-6 sm:text-sm">
+                  <span className="mt-auto inline-flex items-center gap-2 pt-4 text-xs font-black tracking-wide text-[#262f33] sm:pt-6 sm:text-sm">
                     Explore category
                     <ArrowRight className="h-4 w-4 text-[#eb690b]" />
                   </span>
@@ -193,7 +193,7 @@ export default function Home() {
                 25 years of gas handling experience
               </p>
               <h2 className="mt-4 text-3xl font-black text-[#262f33] md:text-4xl">
-                Practical equipment knowledge for utilities, switchgear service, and hydrogen process applications
+                Practical Equipment Knowledge for Utilities, Switchgear Service, and Hydrogen Process Applications
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-8 text-[#495156]">
                 Our product line is presented with the details industrial buyers actually compare: measuring range,
@@ -231,7 +231,7 @@ export default function Home() {
           <div className="grid gap-4 md:grid-cols-[0.75fr_1fr] md:items-end">
             <div>
               <p className="text-sm font-black uppercase tracking-[0.22em] text-[#eb690b]">Product areas</p>
-              <h2 className="mt-4 text-3xl font-black text-[#262f33] md:text-4xl">Gas application areas</h2>
+              <h2 className="mt-4 text-3xl font-black text-[#262f33] md:text-4xl">Gas Application Areas</h2>
             </div>
             <p className="max-w-2xl text-base leading-8 text-[#495156] md:justify-self-end">
               Browse by gas type and connection scope: SF6, alternative insulation gases, hydrogen gas, and valves or
@@ -264,7 +264,7 @@ export default function Home() {
 
       <section id="services" className="bg-[#f1f3f4] py-16 lg:py-20">
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
-          <h2 className="text-center text-3xl font-black text-[#262f33] md:text-4xl">Services for our customers</h2>
+          <h2 className="text-center text-3xl font-black text-[#262f33] md:text-4xl">Services for Our Customers</h2>
 
           <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {services.map((service) => {
@@ -281,7 +281,7 @@ export default function Home() {
                   <Icon className="h-10 w-10 text-[#eb690b]" />
                   <h3 className="mt-6 text-2xl font-black text-[#262f33]">{service.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-[#495156]">{service.body}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-black uppercase tracking-wide text-[#262f33]">
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-black tracking-wide text-[#262f33]">
                     Open
                     <ArrowRight className="h-4 w-4 text-[#eb690b]" />
                   </span>
@@ -293,7 +293,7 @@ export default function Home() {
           <div className="mt-10 flex justify-center">
             <Link
               href="/contact"
-              className="inline-flex h-14 items-center gap-3 rounded-sm bg-[#262f33] px-6 text-sm font-black uppercase tracking-wide text-white transition hover:bg-[#495156]"
+              className="inline-flex h-14 items-center gap-3 rounded-sm bg-[#262f33] px-6 text-sm font-black tracking-wide text-white transition hover:bg-[#495156]"
             >
               Contact SF6 Relations
               <BookOpen className="h-5 w-5 text-[#eb690b]" />

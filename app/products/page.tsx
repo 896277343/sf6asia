@@ -31,7 +31,7 @@ export default function FinderPage() {
       <CatalogueApp />
       <section id="technical-applications" className="scroll-mt-24 border-t border-[#d2d3d5] bg-white py-14">
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
-          <h2 className="text-3xl font-black text-[#262f33]">Browse by technical application</h2>
+          <h2 className="text-3xl font-black text-[#262f33]">Browse by Technical Application</h2>
           <p className="mt-4 max-w-3xl leading-7 text-[#495156]">Use these stable topic pages for selection guidance, comparison factors, FAQs, and related equipment.</p>
           <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {productTopics.map((topic) => (
